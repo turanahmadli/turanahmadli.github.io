@@ -27,5 +27,20 @@
 .mission-details[open] summary::after { content: '−'; }
 .mission-details p { margin: 0; padding: 14px 0 4px; border-top: 1px solid rgba(86,220,255,.06); color: var(--muted); line-height: 1.7; }
 .mission-details p strong { color: var(--cyan-soft); }
+.tag-list { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0; }
+.tag-list span { padding:7px 9px; border:1px solid rgba(84,221,245,.18); background:rgba(84,221,245,.055); color:var(--cyan-soft); font-size:.68rem; }
+.contribution-block { margin:16px 0; padding:14px; border-left:1px solid var(--gold); background:linear-gradient(90deg,rgba(212,175,55,.07),transparent); }
+.contribution-head { display:flex; justify-content:space-between; margin-bottom:8px; color:var(--muted); font-size:.72rem; text-transform:uppercase; }
+.contribution-head strong { color:var(--gold); }
+.contribution-track { height:5px; background:rgba(84,221,245,.10); }
+.contribution-track span { display:block;width:var(--contribution);height:100%;background:linear-gradient(90deg,var(--gold),var(--cyan));box-shadow:0 0 10px rgba(84,221,245,.24); }
+.contribution-block p { margin:10px 0 0;color:var(--muted);font-size:.78rem;line-height:1.65; }
+.project-stats { display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:.72rem; }
+.project-stats span { padding:8px 10px;border:1px solid var(--gold-line);background:rgba(212,175,55,.045); }
+.project-stats strong { color:var(--gold); }
+.project-actions { display:flex;gap:10px;flex-wrap:wrap; }
+.project-link { min-height:42px;margin-top:10px;font-size:.58rem; }
+.details-content { padding-top:8px;color:var(--muted); }
+.details-content p { border:0!important;padding:4px 0!important; }
 @media (max-width: 900px) { .mission-card-large { grid-template-columns: 38% 62%; } .mission-content { padding: 30px 28px; } }
 @media (max-width: 680px) { .mission-archive-hero { align-items: flex-start; } .archive-count { display: none; } .mission-card-large { grid-template-columns: 1fr; } .mission-image-wrap { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); } .mission-content { padding: 28px 22px; } .mission-meta { grid-template-columns: 1fr; } .mission-label { left: 20px; top: 20px; } .image-placeholder-tag { right: 20px; bottom: 20px; } }
