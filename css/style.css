@@ -117,6 +117,45 @@ h3 { font-size: 1.15rem; }
 .site-footer { max-width: 1180px; min-height: 82px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
 .site-footer a { color: var(--cyan-soft); text-decoration: none; }
 
+/* Stage 3: Home page cinematic interface */
+.system-init {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 5, 11, .98);
+  transition: opacity .55s ease, visibility .55s ease;
+}
+.system-init.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.system-init-core { width: min(440px, calc(100vw - 48px)); display: grid; justify-items: center; color: var(--cyan-soft); text-align: center; }
+.system-init-core p { margin: 28px 0 12px; font-family: var(--font-display); font-size: clamp(.58rem, 2vw, .72rem); letter-spacing: .18em; }
+.system-init-core strong { margin-top: 14px; color: var(--cyan); font-family: var(--font-display); font-size: .65rem; letter-spacing: .28em; opacity: 0; animation: systemReady .5s 1.55s forwards; }
+.system-init-ring { position: relative; width: 112px; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 50%; border-top-color: var(--cyan); box-shadow: 0 0 30px rgba(86, 220, 255, .12); animation: orbit 1.4s linear infinite; }
+.system-init-ring::before, .system-init-ring::after { content: ''; position: absolute; border-radius: 50%; }
+.system-init-ring::before { inset: 14px; border: 1px dashed rgba(86, 220, 255, .5); }
+.system-init-ring::after { inset: 42px; background: var(--cyan); box-shadow: 0 0 18px var(--cyan); }
+.init-track { width: 100%; height: 2px; overflow: hidden; background: rgba(86, 220, 255, .12); }
+.init-track span { display: block; width: 100%; height: 100%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); transform-origin: left; animation: initProgress 1.65s ease-out both; }
+@keyframes initProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes systemReady { to { opacity: 1; } }
+
+.system-status { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 18px; color: var(--muted); font-family: var(--font-display); font-size: .58rem; letter-spacing: .12em; }
+.system-status span { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+.hero-copy > p:not(.eyebrow):has(strong) { margin-bottom: 8px; color: var(--cyan-soft); }
+.hero-introduction { margin-top: 0; }
+.profile-reticle { position: absolute; inset: 0; border: 1px solid rgba(86, 220, 255, .08); border-radius: 50%; box-shadow: inset 0 0 30px rgba(86, 220, 255, .025); }
+.profile-reticle::before, .profile-reticle::after { content: ''; position: absolute; background: var(--cyan); opacity: .75; }
+.profile-reticle::before { width: 32px; height: 1px; right: -8px; top: 50%; }
+.profile-reticle::after { width: 1px; height: 32px; left: 50%; bottom: -8px; }
+.orbit-three { inset: 27%; border-width: 1px; border-color: rgba(86, 220, 255, .22); border-style: dotted; animation: orbit 8s linear infinite; }
+.profile-caption { position: absolute; z-index: 3; left: 50%; bottom: 4%; display: flex; align-items: center; gap: 7px; transform: translateX(-50%); white-space: nowrap; color: var(--muted); font-family: var(--font-display); font-size: .48rem; letter-spacing: .1em; }
+.profile-caption span { display: grid; width: 24px; height: 24px; place-items: center; border: 1px solid var(--cyan); border-radius: 50%; color: var(--cyan); background: var(--navy-950); }
+.section-heading .eyebrow { margin: 0; }
+.project-card h3 { margin: 0 0 10px; }
+.project-card .project-index { margin-bottom: 22px; }
+.project-card.featured::before { content: 'AVAILABLE'; position: absolute; right: 18px; top: 18px; color: var(--cyan); font-family: var(--font-display); font-size: .48rem; letter-spacing: .12em; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -143,3 +182,5 @@ h3 { font-size: 1.15rem; }
   .project-card { min-height: 200px; }
   .site-footer { flex-direction: column; gap: 12px; text-align: center; }
 }
+
+body.initializing { overflow: hidden; }

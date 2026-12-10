@@ -23,3 +23,15 @@ if (navToggle && navLinks) {
 
 const year = document.querySelector('#year');
 if (year) year.textContent = new Date().getFullYear();
+
+const systemInit = document.querySelector('#system-init');
+
+if (systemInit) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.body.classList.add('initializing');
+
+  window.setTimeout(() => {
+    systemInit.classList.add('is-hidden');
+    document.body.classList.remove('initializing');
+  }, reduceMotion ? 100 : 2200);
+}

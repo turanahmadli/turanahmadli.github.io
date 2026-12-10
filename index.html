@@ -9,6 +9,15 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
+  <div class="system-init" id="system-init" role="status" aria-live="polite" aria-label="Portfolio system initialization">
+    <div class="system-init-core">
+      <div class="system-init-ring"></div>
+      <p>INITIALIZING PORTFOLIO SYSTEM</p>
+      <div class="init-track"><span></span></div>
+      <strong>SYSTEM ONLINE</strong>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <nav class="navbar" aria-label="Primary navigation">
@@ -31,20 +40,25 @@
   <main id="main-content">
     <section class="hero hud-panel" aria-labelledby="hero-title">
       <div class="hero-copy">
+        <div class="system-status"><span></span> PERSONAL PORTFOLIO / ENGINEERING</div>
         <p class="eyebrow">SYSTEM ONLINE</p>
         <h1 id="hero-title">WELCOME TO MY PORTFOLIO</h1>
-        <p>I'm <strong>Turan Ahmadli</strong>, an Engineering Student at ADA University interested in engineering, space technologies, satellite systems, automotive innovation, and technological systems.</p>
+        <p><strong>Turan Ahmadli</strong> · Engineering Student at <strong>ADA University</strong></p>
+        <p class="hero-introduction">Exploring engineering, space technologies, satellite systems, the automotive industry, and technological innovation.</p>
         <div class="button-row">
           <a class="button primary" href="projects.html">Explore Projects</a>
           <a class="button secondary" href="resume-game.html">Play My CV</a>
         </div>
       </div>
-      <div class="profile-module" aria-label="Profile image placeholder">
+      <div class="profile-module" aria-label="Replaceable profile photo placeholder">
+        <div class="profile-reticle" aria-hidden="true"></div>
         <div class="orbit orbit-one"></div>
         <div class="orbit orbit-two"></div>
+        <div class="orbit orbit-three"></div>
         <div class="profile-image">
-          <img src="images/profile-placeholder.svg" alt="Placeholder profile portrait of Turan Ahmadli">
+          <img src="images/profile-placeholder.svg" alt="Replaceable placeholder portrait of Turan Ahmadli">
         </div>
+        <div class="profile-caption" aria-hidden="true"><span>TA</span> ADA / ENGINEERING</div>
       </div>
     </section>
 
@@ -54,9 +68,9 @@
         <h2 id="featured-heading">Featured Projects</h2>
       </div>
       <div class="project-grid">
-        <article class="project-card"><span class="project-index">01</span><h3>Project 1</h3><p>Project description placeholder. Details can be added when provided.</p><a href="projects.html">View mission →</a></article>
-        <article class="project-card"><span class="project-index">02</span><h3>Hour of Code</h3><p>Project description placeholder. Details can be added when provided.</p><a href="projects.html">View mission →</a></article>
-        <article class="project-card"><span class="project-index">03</span><h3>Robotics</h3><p>Project description placeholder. Details can be added when provided.</p><a href="projects.html">View mission →</a></article>
+        <article class="project-card featured"><span class="project-index">01 / MISSION</span><h3>Project 1</h3><p>Project details will be added from the final project information.</p><a href="projects.html">View mission →</a></article>
+        <article class="project-card featured"><span class="project-index">02 / MISSION</span><h3>Hour of Code</h3><p>An Hour of Code project record ready for final details and images.</p><a href="projects.html">View mission →</a></article>
+        <article class="project-card featured"><span class="project-index">03 / MISSION</span><h3>Robotics</h3><p>A Robotics project record ready for final details and images.</p><a href="projects.html">View mission →</a></article>
       </div>
     </section>
   </main>
