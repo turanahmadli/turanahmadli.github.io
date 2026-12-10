@@ -6,6 +6,7 @@
   <meta name="description" content="About Turan Ahmadli, engineering student at ADA University.">
   <title>About | Turan Ahmadli</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -19,12 +20,71 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero"><p class="eyebrow">PERSONAL FILE</p><h1>About Me</h1></section>
-    <section class="info-grid">
-      <article class="hud-panel info-card"><p class="eyebrow">Background</p><h2>Profile</h2><p>I am an Engineering Student at ADA University with interests in engineering, space technologies, satellite systems, automotive industry, and technological innovation.</p></article>
-      <article class="hud-panel info-card"><p class="eyebrow">Education</p><h2>ADA University</h2><p>Engineering student. Additional education details can be added here.</p></article>
-      <article class="hud-panel info-card"><p class="eyebrow">Technical Skills</p><h2>Capabilities</h2><ul class="skill-list"><li>SolidWorks</li><li>Microsoft Office</li><li>Adobe Photoshop</li><li>Hardware/software systems</li></ul></article>
-      <article class="hud-panel info-card"><p class="eyebrow">Interests &amp; Activities</p><h2>Focus Areas</h2><p>Engineering, space technologies, satellite systems, automotive industry, and technological innovation.</p></article>
+    <section class="page-hero about-hero">
+      <div>
+        <p class="eyebrow">PERSONAL FILE / 001</p>
+        <h1>About Me</h1>
+      </div>
+      <div class="page-status"><span></span> PROFILE ACTIVE</div>
+    </section>
+
+    <section class="profile-grid" aria-label="Personal profile">
+      <article class="hud-panel about-profile">
+        <div class="about-portrait">
+          <div class="portrait-rings" aria-hidden="true"></div>
+          <img src="images/profile.jpg.png" alt="Turan Ahmadli profile photograph">
+        </div>
+        <div class="profile-data">
+          <p class="eyebrow">IDENTIFICATION</p>
+          <h2>Turan Ahmadli</h2>
+          <p>Engineering Student</p>
+          <div class="university-tag">ADA University</div>
+        </div>
+      </article>
+
+      <article class="hud-panel profile-summary">
+        <p class="eyebrow">Background</p>
+        <h2>Engineering-minded and future-focused</h2>
+        <p>I am an Engineering Student at ADA University with a strong curiosity for space technologies, satellite systems, automotive engineering, and ideas that move technology forward.</p>
+        <p>I am especially interested in understanding how hardware and software work together to create practical and innovative systems.</p>
+      </article>
+    </section>
+
+    <section class="about-section" aria-labelledby="education-heading">
+      <div class="section-heading"><p class="eyebrow">ACADEMIC RECORD</p><h2 id="education-heading">Education</h2></div>
+      <article class="hud-panel education-card">
+        <span class="education-code">EDU / 001</span>
+        <div><p class="eyebrow">University</p><h3>ADA University</h3></div>
+        <div><p class="eyebrow">Program</p><h3>Engineering Student</h3></div>
+      </article>
+    </section>
+
+    <section class="about-section" aria-labelledby="skills-heading">
+      <div class="section-heading"><p class="eyebrow">CAPABILITY DATABASE</p><h2 id="skills-heading">Technical Skills</h2></div>
+      <div class="skill-card-grid">
+        <article class="hud-panel capability-card"><span class="capability-icon" aria-hidden="true">SW</span><h3>SolidWorks</h3><p>3D design and engineering modelling</p></article>
+        <article class="hud-panel capability-card"><span class="capability-icon" aria-hidden="true">MO</span><h3>Microsoft Office</h3><p>Productivity and document tools</p></article>
+        <article class="hud-panel capability-card"><span class="capability-icon" aria-hidden="true">PS</span><h3>Adobe Photoshop</h3><p>Digital image editing and graphics</p></article>
+        <article class="hud-panel capability-card"><span class="capability-icon" aria-hidden="true">HS</span><h3>Hardware &amp; Software</h3><p>Technical systems and problem-solving</p></article>
+      </div>
+    </section>
+
+    <section class="about-section two-column-about">
+      <article class="hud-panel language-panel">
+        <p class="eyebrow">COMMUNICATION SYSTEMS</p><h2>Languages</h2>
+        <dl class="language-list">
+          <div><dt>Azerbaijani</dt><dd>Native</dd></div>
+          <div><dt>English</dt><dd>Upper-intermediate</dd></div>
+          <div><dt>Turkish</dt><dd>Fluent</dd></div>
+          <div><dt>Russian</dt><dd>Basic</dd></div>
+        </dl>
+      </article>
+      <article class="hud-panel interest-panel">
+        <p class="eyebrow">INTEREST MATRIX</p><h2>Focus Areas</h2>
+        <ul class="interest-list">
+          <li>Space technologies</li><li>Satellite systems</li><li>Automotive engineering</li><li>Engineering innovation</li><li>Sales and negotiation</li>
+        </ul>
+      </article>
     </section>
   </main>
 
