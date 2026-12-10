@@ -15,8 +15,12 @@
   const skip = intro.querySelector('#skip-intro');
   const progress = intro.querySelector('#intro-progress-bar');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const muted = () => localStorage.getItem('jarvis-audio-muted') === 'true';
   let sequenceStarted = false;
+
+  const introductionVoice = 'assets/audio/jarvis-introduction.wav';
+  const systemsVoice = 'assets/audio/jarvis-systems-operational.wav';
+  window.JarvisAudio?.preload(introductionVoice);
+  window.JarvisAudio?.preload(systemsVoice);
 
   document.body.classList.add('intro-active');
 
@@ -28,14 +32,9 @@
     'AUTHORIZATION NODE ..'
   ];
 
-  const speak = (message, fileName) => {
-    if (muted()) return Promise.resolve(false);
-    return window.JarvisAudio?.voice(fileName ? `assets/audio/${fileName}` : null, message) || Promise.resolve(false);
-  };
-
   const wait = (ms) => new Promise(resolve => setTimeout(resolve, reducedMotion ? Math.min(ms, 80) : ms));
 
-  const addDiagnostic = (text, index) => {
+  const addDiagnostic = (text) => {
     const line = document.createElement('div');
     line.className = 'diagnostic-line done';
     line.innerHTML = `<span>${text}</span><span>ONLINE</span>`;
@@ -53,11 +52,10 @@
     title.textContent = 'J.A.R.V.I.S. INITIALIZING...';
     status.textContent = 'CORE DIAGNOSTICS ACTIVE';
     window.JarvisAudio?.startup();
-    speak('System initialization.', 'jarvis-startup.wav');
 
-    for (let i = 0; i < diagnosticMessages.length; i++) {
+    for (const message of diagnosticMessages) {
       await wait(reducedMotion ? 70 : 430);
-      addDiagnostic(diagnosticMessages[i], i);
+      addDiagnostic(message);
     }
 
     await wait(reducedMotion ? 80 : 480);
@@ -77,16 +75,24 @@
     status.textContent = 'BIOMETRIC INTERFACE ACTIVE';
     window.JarvisAudio?.scan?.();
 
-    let value = 0;
-    const duration = reducedMotion ? 40 : 160;
+    const voicePromise = window.JarvisAudio?.voice(introductionVoice) || Promise.resolve(false);
+    const recordedDuration = window.JarvisAudio?.duration(introductionVoice) || 5.16;
+    const durationMs = reducedMotion ? 700 : Math.max(3000, recordedDuration * 1000);
+    const startedAt = performance.now();
+
+    let completed = false;
     const timer = window.setInterval(() => {
-      value = Math.min(100, value + (reducedMotion ? 10 : 2));
+      const elapsed = performance.now() - startedAt;
+      const value = Math.min(100, Math.round((elapsed / durationMs) * 100));
       progress.style.width = `${value}%`;
-      if (value >= 100) {
+      if (value >= 100 && !completed) {
+        completed = true;
         window.clearInterval(timer);
         completeAuthorization();
       }
-    }, duration);
+    }, reducedMotion ? 30 : 50);
+
+    voicePromise.catch(() => {});
   }
 
   async function completeAuthorization() {
@@ -96,23 +102,20 @@
     status.textContent = 'SECURITY CLEARANCE GRANTED';
     window.JarvisAudio?.authorization?.();
 
-    await wait(reducedMotion ? 100 : 650);
-    await speak('Access granted.', 'jarvis-systems-operational.wav');
+    await wait(reducedMotion ? 120 : 350);
+    await (window.JarvisAudio?.voice(systemsVoice) || Promise.resolve(false)).catch(() => {});
+
     title.textContent = "WELCOME TO TURAN AHMADLI'S PORTFOLIO";
     status.textContent = 'ALL SYSTEMS OPERATIONAL';
-
-    await wait(reducedMotion ? 120 : 300);
-    await speak("Welcome to Turan Ahmadli's portfolio.", 'jarvis-introduction.wav');
     sessionStorage.setItem('jarvis-intro-complete', 'true');
 
-    await wait(reducedMotion ? 250 : 500);
+    await wait(reducedMotion ? 250 : 700);
     intro.classList.add('is-exiting');
     document.body.classList.remove('intro-active');
   }
 
   function skipIntro() {
     sessionStorage.setItem('jarvis-intro-complete', 'true');
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     window.JarvisAudio?.stopVoice();
     intro.classList.add('is-exiting');
     document.body.classList.remove('intro-active');
