@@ -35,3 +35,29 @@ if (systemInit) {
     document.body.classList.remove('initializing');
   }, reduceMotion ? 100 : 2200);
 }
+
+let startupSoundPlayed = false;
+const playStartupOnce = () => {
+  if (!startupSoundPlayed) {
+    startupSoundPlayed = true;
+    window.JarvisAudio?.startup();
+  }
+};
+window.addEventListener('pointerdown', playStartupOnce, { once:true });
+window.addEventListener('keydown', playStartupOnce, { once:true });
+
+const revealTargets = document.querySelectorAll('.hud-panel, .project-card, .capability-card, .mission-card-large');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealTargets.forEach((target) => {
+    target.classList.add('reveal-ready');
+    revealObserver.observe(target);
+  });
+}

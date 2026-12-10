@@ -262,6 +262,10 @@ h3 { font-size: 1.15rem; }
 .mission-details[open] summary::after { content: '−'; }
 .mission-details p { margin: 0; padding: 14px 0 4px; border-top: 1px solid rgba(86,220,255,.06); color: var(--muted); line-height: 1.7; }
 .mission-details p strong { color: var(--cyan-soft); }
+.sound-toggle { min-width:58px; height:38px; margin-left:8px; border:1px solid var(--line); background:rgba(13,28,50,.65); color:var(--cyan); font-family:var(--font-display); font-size:.5rem; letter-spacing:.06em; }
+.sound-toggle:hover { border-color:var(--cyan); box-shadow:var(--glow); }
+.reveal-ready { opacity:0; transform:translateY(14px); transition:opacity .65s ease, transform .65s ease, border-color .28s ease, box-shadow .28s ease; }
+.reveal-visible { opacity:1; transform:translateY(0); }
 @media (max-width: 900px) {
   .mission-card-large { grid-template-columns: 38% 62%; }
   .mission-content { padding: 30px 28px; }
