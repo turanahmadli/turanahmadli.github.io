@@ -28,18 +28,9 @@
     'AUTHORIZATION NODE ..'
   ];
 
-  const speak = (message) => {
-    if (muted() || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(message);
-    const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find(v => /en-(GB|US)/.test(v.lang) && /male|david|mark|james|george/i.test(v.name))
-      || voices.find(v => /^en/i.test(v.lang));
-    if (preferred) utterance.voice = preferred;
-    utterance.rate = 0.88;
-    utterance.pitch = 0.72;
-    utterance.volume = 0.72;
-    window.speechSynthesis.speak(utterance);
+  const speak = (message, fileName) => {
+    if (muted()) return Promise.resolve(false);
+    return window.JarvisAudio?.voice(fileName ? `assets/audio/${fileName}` : null, message) || Promise.resolve(false);
   };
 
   const wait = (ms) => new Promise(resolve => setTimeout(resolve, reducedMotion ? Math.min(ms, 80) : ms));
@@ -62,6 +53,7 @@
     title.textContent = 'J.A.R.V.I.S. INITIALIZING...';
     status.textContent = 'CORE DIAGNOSTICS ACTIVE';
     window.JarvisAudio?.startup();
+    speak('System initialization.', 'jarvis-startup.wav');
 
     for (let i = 0; i < diagnosticMessages.length; i++) {
       await wait(reducedMotion ? 70 : 430);
@@ -84,7 +76,6 @@
     title.textContent = 'VERIFYING AUTHORIZATION...';
     status.textContent = 'BIOMETRIC INTERFACE ACTIVE';
     window.JarvisAudio?.scan?.();
-    speak('Initializing authorization protocol.');
 
     let value = 0;
     const duration = reducedMotion ? 40 : 160;
@@ -106,15 +97,15 @@
     window.JarvisAudio?.authorization?.();
 
     await wait(reducedMotion ? 100 : 650);
+    await speak('Access granted.', 'jarvis-systems-operational.wav');
     title.textContent = "WELCOME TO TURAN AHMADLI'S PORTFOLIO";
     status.textContent = 'ALL SYSTEMS OPERATIONAL';
-    speak('Access granted.');
 
-    await wait(reducedMotion ? 120 : 900);
-    speak("Welcome to Turan Ahmadli's portfolio. All systems operational.");
+    await wait(reducedMotion ? 120 : 300);
+    await speak("Welcome to Turan Ahmadli's portfolio.", 'jarvis-introduction.wav');
     sessionStorage.setItem('jarvis-intro-complete', 'true');
 
-    await wait(reducedMotion ? 250 : 1100);
+    await wait(reducedMotion ? 250 : 500);
     intro.classList.add('is-exiting');
     document.body.classList.remove('intro-active');
   }
@@ -122,6 +113,7 @@
   function skipIntro() {
     sessionStorage.setItem('jarvis-intro-complete', 'true');
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    window.JarvisAudio?.stopVoice();
     intro.classList.add('is-exiting');
     document.body.classList.remove('intro-active');
   }

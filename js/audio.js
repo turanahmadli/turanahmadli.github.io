@@ -53,6 +53,38 @@
     thruster = null;
   }
 
+  const voiceCache = new Map();
+  let activeVoice = null;
+
+  function playVoice(file, fallback) {
+    if (muted) return Promise.resolve(false);
+    if (!file) {
+      if (fallback && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(fallback));
+      }
+      return Promise.resolve(Boolean(fallback));
+    }
+
+    if (activeVoice && !activeVoice.paused) activeVoice.pause();
+    const audio = voiceCache.get(file) || new Audio(file);
+    voiceCache.set(file, audio);
+    activeVoice = audio;
+    audio.currentTime = 0;
+    return new Promise(resolve => {
+      audio.onended = () => resolve(true);
+      audio.onerror = () => {
+        if (fallback && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(new SpeechSynthesisUtterance(fallback));
+        }
+        resolve(false);
+      };
+      const started = audio.play();
+      if (started?.catch) started.catch(() => resolve(false));
+    });
+  }
+
   const api = {
     startup: () => sequence([{frequency:110,type:'triangle',duration:.18},{frequency:220,type:'sine',duration:.12,delay:.08},{frequency:440,type:'sine',duration:.08,delay:.05}]),
     navigation: () => tone(720,.055,'square',.12),
@@ -63,11 +95,17 @@
     success: () => sequence([{frequency:440,type:'triangle',duration:.14},{frequency:660,type:'triangle',duration:.14,delay:.10},{frequency:880,type:'triangle',duration:.16,delay:.10},{frequency:1320,type:'sine',duration:.22,delay:.10}]),
     scan: () => sequence([{frequency:520,type:'sine',duration:.10},{frequency:780,type:'sine',duration:.10,delay:.08},{frequency:1040,type:'triangle',duration:.12,delay:.08},{frequency:760,type:'sine',duration:.18,delay:.10},{frequency:1180,type:'sine',duration:.12,delay:.10}]),
     authorization: () => sequence([{frequency:330,type:'triangle',duration:.12},{frequency:660,type:'triangle',duration:.16,delay:.10},{frequency:990,type:'sine',duration:.18,delay:.10},{frequency:1320,type:'sine',duration:.28,delay:.12}]),
+    voice(file, fallback) { return playVoice(file, fallback); },
+    stopVoice() { if (activeVoice && !activeVoice.paused) activeVoice.pause(); if ('speechSynthesis' in window) window.speechSynthesis.cancel(); },
     thrusterStart,
     thrusterStop,
     setMuted(value) {
       muted = value;
       localStorage.setItem('jarvis-audio-muted', String(value));
+      if (value) {
+        if (activeVoice && !activeVoice.paused) activeVoice.pause();
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
       if (master) master.gain.setTargetAtTime(value ? 0 : .12, context.currentTime, .02);
       if (!value) { ensureAudio(); this.navigation(); }
     },

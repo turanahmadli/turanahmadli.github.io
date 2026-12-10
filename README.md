@@ -145,3 +145,14 @@ The Home page includes a fictional fullscreen JARVIS authorization sequence with
 - Skip Intro is available.
 - Speech synthesis uses an available professional English browser voice.
 - Voice and Web Audio effects respect the saved mute preference.
+
+## JARVIS Voice Recording Analysis
+
+Source: `assets/audio/JARVIS START UP.mp4` (16.91 seconds). The MP4 was transcribed locally and split with FFmpeg; no third-party audio was downloaded or republished.
+
+| Extracted file | Original timestamp | Local transcription | Website event |
+|---|---|---|---|
+| `jarvis-introduction.wav` | 00:04.440–00:09.600 | “Now me to introduce myself. I am Charvis, a virtual artificial intelligence,” | Welcome reveal and introduction state |
+| `jarvis-systems-operational.wav` | 00:10.340–00:15.160 | “importing all preferences from home interface. Systems are now fully operational.” | Access confirmation and mission success |
+
+The available recording does not contain a clearly matching “initializing authorization protocol” or “access granted” phrase, so those states use the existing electronic scan and authorization sounds. Browser-generated speech remains a fallback when a recording file is unavailable.

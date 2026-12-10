@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/resume-game.css">
   <script src="js/main.js" defer></script>
-  <script src="js/resume-game-premium.js" defer></script>
+  <script src="js/resume-game-reference.js" defer></script>
   <script src="js/audio.js" defer></script>
 </head>
 <body>
@@ -24,14 +24,14 @@
   <main id="main-content">
     <section class="game-heading">
       <div><p class="eyebrow">INTERACTIVE MODULE / 001</p><h1>Resume Quest</h1></div>
-      <div class="game-heading-actions"><button class="button secondary" id="fullscreen-game" type="button" aria-label="Enter fullscreen">Fullscreen</button><a class="button secondary" href="about.html">View Resume Without Playing</a></div>
+      <div class="game-heading-actions"><button class="button secondary" id="restart-quest" type="button">Restart</button><button class="button secondary" id="fullscreen-game" type="button" aria-label="Enter fullscreen">Fullscreen</button><a class="button secondary" href="about.html">View Resume Without Playing</a></div>
     </section>
 
     <section class="quest-shell hud-panel" aria-label="Resume Quest game">
       <div class="quest-hud">
         <div><span>EXPLORATION</span><strong id="quest-progress-text">0%</strong></div>
         <div class="quest-progress"><span id="quest-progress-bar"></span></div>
-        <div class="badge-rack" id="badge-rack" aria-label="Achievement badges"></div>
+        <div class="badge-rack" id="badge-rack" aria-label="Achievement badges"><span class="station-counter" id="station-counter">0 / 4</span></div>
       </div>
 
       <div class="canvas-wrap" id="canvas-wrap">

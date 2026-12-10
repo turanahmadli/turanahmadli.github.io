@@ -6,8 +6,8 @@
 @keyframes statusPulse { 50% { opacity: .35; } }
 .profile-grid { display: grid; grid-template-columns: .92fr 1.08fr; gap: 16px; }
 .about-profile { min-height: 360px; display: grid; grid-template-columns: 185px 1fr; align-items: center; gap: 28px; padding: 32px; }
-.about-portrait { position: relative; display: grid; place-items: center; width: 185px; aspect-ratio: 1; }
-.about-portrait img { position: relative; z-index: 2; width: 72%; border: 1px solid var(--cyan); border-radius: 50%; padding: 6px; background: var(--navy-950); box-shadow: 0 0 24px rgba(86,220,255,.18); }
+.about-portrait { width:185px;height:185px;aspect-ratio:1/1;overflow:hidden;border:2px solid var(--gold);border-radius:50%;padding:0;background:var(--navy-950);box-shadow:0 0 24px rgba(212,175,55,.12),0 0 28px rgba(84,221,245,.10); }
+.about-portrait img { width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.08);border:0;border-radius:50%;padding:0; }
 .portrait-rings, .portrait-rings::before { position: absolute; inset: 0; border: 1px solid rgba(86,220,255,.38); border-radius: 50%; }
 .portrait-rings { animation: orbit 16s linear infinite; }
 .portrait-rings::before { content: ''; inset: 18px; border-style: dashed; animation: orbit 10s linear reverse infinite; }
