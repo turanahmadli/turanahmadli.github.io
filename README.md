@@ -1,23 +1,119 @@
-# Turan Ahmadli — Personal Portfolio
+# Turan Ahmadli — JARVIS-Inspired Personal Portfolio
 
-A minimalist, futuristic personal portfolio for Turan Ahmadli's ADA University SITE 1101 Individual Project.
-
-## Development status
-
-- Stage 1 complete: initial folder structure and basic HTML navigation
-- Stage 2 complete: JARVIS-inspired visual design system and responsive navigation
+A responsive, cinematic portfolio website created for the ADA University SITE 1101 Individual Project. The design uses a dark navy and cyan interface inspired by JARVIS, with a lightweight Canvas-based flying Resume Quest mini-game.
 
 ## Pages
 
-- `index.html` — Home
-- `about.html` — About
-- `projects.html` — Projects
-- `resume-game.html` — Resume Quest placeholder for Stage 6
+- `index.html` — Home page and featured missions
+- `about.html` — Education, skills, languages, interests, and profile
+- `projects.html` — Mission Archive for Project 1, Hour of Code, and Robotics
+- `resume-game.html` — Interactive Resume Quest mini-game
 
-## Run locally
+## Features
 
-Open `index.html` directly in a browser or serve the folder with a local static server.
+- Futuristic JARVIS-inspired visual system
+- Animated HUD profile presentation
+- Responsive desktop and mobile navigation
+- Replaceable profile and project photographs
+- Expandable project mission details
+- Resume Quest Canvas mini-game
+- Four interactive resume stations
+- Progress tracking, achievement badges, restart, and completion state
+- Keyboard and touchscreen flight controls
+- Reusable Web Audio API sound system
+- Speaker enable/mute control saved with `localStorage`
+- GitHub Pages-compatible relative file paths
+- Reduced-motion accessibility support
 
-## Repository
+## Resume Quest Controls
 
-Replace the placeholder GitHub link in the HTML footer with the final repository URL.
+- `W` / `S` — Fly up/down
+- `A` / `D` — Fly left/right
+- Arrow keys — Alternative flight controls
+- `E` — Interact with a nearby station
+- `Escape` — Close an information panel
+- Mobile — On-screen directional and interaction buttons
+
+## Technologies
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- HTML Canvas 2D
+- Web Audio API
+- Local static assets
+
+No React, backend, database, or external JavaScript framework is used.
+
+## File Structure
+
+```text
+project 4/
+├── index.html
+├── about.html
+├── projects.html
+├── resume-game.html
+├── css/
+│   ├── style.css
+│   ├── about.css
+│   ├── projects.css
+│   └── resume-game.css
+├── js/
+│   ├── main.js
+│   ├── audio.js
+│   └── resume-game.js
+├── images/
+└── README.md
+```
+
+## Run Locally
+
+Open `index.html` directly, or serve the folder with a local static server:
+
+```powershell
+python -m http.server 5500
+```
+
+Then visit:
+
+```text
+http://localhost:5500/
+```
+
+## Deploy to GitHub Pages
+
+1. Confirm the Git branch and remote repository.
+2. Commit and push the final website to the repository.
+3. Open repository **Settings**.
+4. Select **Pages**.
+5. Under **Build and deployment**, choose **Deploy from a branch**.
+6. Select the publishing branch and `/ (root)` folder.
+7. Save and wait for GitHub Pages to publish the site.
+
+Because paths are relative, the site should work from a repository subpath when published by GitHub Pages.
+
+## Replacing Personal Images
+
+Place or replace images in the existing `images/` root folder only:
+
+- `images/profile.jpg.png` — profile photograph
+- `images/face-side.png.jpeg` — side-profile image used by Resume Quest
+- `images/project1.jpg.png` — Project 1 photograph
+- `images/project2.jpg.png` — Hour of Code photograph
+- `images/project3.jpg.png` — Robotics photograph
+
+Do not rename uploaded files unless the HTML and README references are updated at the same time.
+
+## Missing Content
+
+Some project details remain clearly marked placeholders because verified descriptions, technologies, contributions, and results were not provided. Do not replace them with invented information.
+
+The GitHub footer currently links to GitHub until the final repository URL is supplied.
+
+## AI Assistance
+
+This portfolio was developed with assistance from GitHub Copilot as a coding and documentation tool. The student remains responsible for reviewing, verifying, and submitting the final content.
+
+## Exporting the AI Conversation
+
+Keep the complete approved development conversation available in the AI chat interface. Export or save the conversation as Markdown according to the export function provided by the chat service or VS Code environment. This README does not fabricate or substitute for the real conversation history.

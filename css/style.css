@@ -115,7 +115,7 @@ h3 { font-size: 1.15rem; }
 .placeholder-status { margin-bottom: 18px; color: var(--cyan); font-family: var(--font-display); font-size: .72rem; letter-spacing: .16em; }
 
 .site-footer { max-width: 1180px; min-height: 82px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
-.site-footer a { color: var(--cyan-soft); text-decoration: none; }
+.site-footer a { display:inline-flex; align-items:center; gap:8px; color: var(--cyan-soft); text-decoration: none; }
 
 /* Stage 3: Home page cinematic interface */
 .system-init {
