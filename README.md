@@ -135,3 +135,13 @@ This portfolio was developed with assistance from GitHub Copilot as a coding and
 ## Exporting the AI Conversation
 
 Keep the complete approved development conversation available in the AI chat interface. Export or save the conversation as Markdown according to the export function provided by the chat service or VS Code environment. This README does not fabricate or substitute for the real conversation history.
+
+## JARVIS Security Intro
+
+The Home page includes a fictional fullscreen JARVIS authorization sequence with diagnostic messages, HUD rings, scanning animation, a 0–100% authorization progress indicator, and a red-to-green clearance state.
+
+- The intro appears only once per browser session.
+- `sessionStorage` prevents it from replaying during internal navigation.
+- Skip Intro is available.
+- Speech synthesis uses an available professional English browser voice.
+- Voice and Web Audio effects respect the saved mute preference.

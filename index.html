@@ -6,16 +6,29 @@
   <meta name="description" content="Portfolio of Turan Ahmadli, Engineering Student at ADA University.">
   <title>Home | Turan Ahmadli</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/intro.css">
   <script src="js/main.js" defer></script>
   <script src="js/audio.js" defer></script>
+  <script src="js/intro.js" defer></script>
 </head>
 <body>
-  <div class="system-init" id="system-init" role="status" aria-live="polite" aria-label="Portfolio system initialization">
-    <div class="system-init-core">
-      <div class="system-init-ring"></div>
-      <p>INITIALIZING PORTFOLIO SYSTEM</p>
-      <div class="init-track"><span></span></div>
-      <strong>SYSTEM ONLINE</strong>
+  <div class="jarvis-intro" id="jarvis-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-status">
+    <div class="intro-particles" aria-hidden="true"></div>
+    <div class="intro-frame" aria-hidden="true"></div>
+    <div class="intro-shell">
+      <p class="intro-brand">J.A.R.V.I.S. // SECURITY NODE</p>
+      <div class="intro-rings" aria-hidden="true"><span class="intro-ring-tick"></span></div>
+      <div class="intro-core">
+        <div class="intro-lock" aria-hidden="true"><span class="lock-symbol"></span><span class="scan-fingerprint"></span></div>
+        <h1 class="intro-title" id="intro-title">J.A.R.V.I.S. INITIALIZING...</h1>
+        <p class="intro-status" id="intro-status" aria-live="polite">CORE DIAGNOSTICS ACTIVE</p>
+        <div class="intro-diagnostics" id="intro-diagnostics" aria-live="polite"></div>
+        <div class="intro-progress" aria-label="Authorization progress"><span id="intro-progress-bar"></span></div>
+        <div class="intro-actions">
+          <button class="button initiate-access" id="initiate-access" type="button" hidden>INITIATE ACCESS</button>
+        </div>
+      </div>
+      <button class="skip-intro" id="skip-intro" type="button">Skip Intro</button>
     </div>
   </div>
 

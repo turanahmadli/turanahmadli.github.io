@@ -61,6 +61,8 @@
     hologram: () => sequence([{frequency:880,type:'sine',duration:.09},{frequency:1320,type:'sine',duration:.07,delay:.05}]),
     achievement: () => sequence([{frequency:660,type:'triangle',duration:.08},{frequency:880,type:'triangle',duration:.10,delay:.07},{frequency:1100,type:'triangle',duration:.12,delay:.07}]),
     success: () => sequence([{frequency:440,type:'triangle',duration:.14},{frequency:660,type:'triangle',duration:.14,delay:.10},{frequency:880,type:'triangle',duration:.16,delay:.10},{frequency:1320,type:'sine',duration:.22,delay:.10}]),
+    scan: () => sequence([{frequency:520,type:'sine',duration:.10},{frequency:780,type:'sine',duration:.10,delay:.08},{frequency:1040,type:'triangle',duration:.12,delay:.08},{frequency:760,type:'sine',duration:.18,delay:.10},{frequency:1180,type:'sine',duration:.12,delay:.10}]),
+    authorization: () => sequence([{frequency:330,type:'triangle',duration:.12},{frequency:660,type:'triangle',duration:.16,delay:.10},{frequency:990,type:'sine',duration:.18,delay:.10},{frequency:1320,type:'sine',duration:.28,delay:.12}]),
     thrusterStart,
     thrusterStop,
     setMuted(value) {
@@ -101,7 +103,7 @@
     document.querySelectorAll('a, button, summary').forEach((element) => {
       element.addEventListener('pointerenter', () => api.tick(), { passive:true });
       element.addEventListener('click', () => {
-        if (!element.classList.contains('sound-toggle')) api.navigation();
+        if (!element.classList.contains('sound-toggle') && !element.classList.contains('initiate-access')) api.navigation();
       });
     });
   });
