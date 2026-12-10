@@ -21,9 +21,6 @@
   const HEIGHT = 540;
   const WORLD_WIDTH = 2400;
   const keys = Object.create(null);
-  const face = new Image();
-  face.src = 'images/face-side.png.jpeg';
-
   const stations = [
     { id:'education', x:520, y:330, title:'Education', category:'EDUCATION STATION', short:'Education', content:'<p><strong>ADA University</strong></p><p>Engineering Student.</p><p>Additional academic details can be added when provided.</p>' },
     { id:'skills', x:1040, y:280, title:'Technical Skills', category:'TECHNICAL SKILLS STATION', short:'Skills', content:'<ul><li>SolidWorks</li><li>Microsoft Office</li><li>Adobe Photoshop</li><li>Hardware and software systems</li></ul>' },
@@ -268,18 +265,6 @@
     ctx.fillStyle='#8f2418';ctx.beginPath();ctx.moveTo(-18,-18);ctx.quadraticCurveTo(-26,-62,0,-68);ctx.quadraticCurveTo(26,-62,18,-18);ctx.closePath();ctx.fill();
     ctx.strokeStyle='#d3ad47';ctx.lineWidth=4;ctx.stroke();
 
-    const hx=2, hy=-44, hw=38, hh=48;
-    ctx.save();
-    ctx.beginPath();ctx.ellipse(hx,hy,hw*.44,hh*.48,0,0,Math.PI*2);ctx.clip();
-    if(face.complete && face.naturalWidth){
-      ctx.drawImage(face,hx-hw*.55,hy-hh*.58,hw*1.1,hh*1.16);
-    } else {
-      ctx.fillStyle='#b98968';ctx.fillRect(hx-hw*.45,hy-hh*.48,hw*.9,hh*.96);
-    }
-    ctx.restore();
-
-    ctx.strokeStyle='#d3ad47';ctx.lineWidth=5;
-    ctx.beginPath();ctx.moveTo(-20,-18);ctx.quadraticCurveTo(-28,-53,-8,-68);ctx.moveTo(20,-18);ctx.quadraticCurveTo(28,-53,8,-68);ctx.stroke();
     ctx.restore();
   }
 

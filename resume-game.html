@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/resume-game.css">
   <script src="js/main.js" defer></script>
-  <script src="js/resume-game.js" defer></script>
+  <script src="js/resume-game-premium.js" defer></script>
   <script src="js/audio.js" defer></script>
 </head>
 <body>
@@ -24,7 +24,7 @@
   <main id="main-content">
     <section class="game-heading">
       <div><p class="eyebrow">INTERACTIVE MODULE / 001</p><h1>Resume Quest</h1></div>
-      <a class="button secondary" href="about.html">View Resume Without Playing</a>
+      <div class="game-heading-actions"><button class="button secondary" id="fullscreen-game" type="button" aria-label="Enter fullscreen">Fullscreen</button><a class="button secondary" href="about.html">View Resume Without Playing</a></div>
     </section>
 
     <section class="quest-shell hud-panel" aria-label="Resume Quest game">
@@ -36,6 +36,10 @@
 
       <div class="canvas-wrap" id="canvas-wrap">
         <canvas id="resume-canvas" width="960" height="540" aria-label="Side-scrolling futuristic Resume Quest environment"></canvas>
+        <div class="mini-map" aria-label="Mission mini-map">
+          <span class="mini-map-label">SECTOR MAP</span>
+          <div class="mini-map-track"><span class="mini-map-player" id="mini-map-player"></span><i data-map="education"></i><i data-map="skills"></i><i data-map="projects"></i><i data-map="interests"></i></div>
+        </div>
         <div class="interaction-prompt" id="interaction-prompt" aria-live="polite"></div>
         <div class="game-launch" id="game-launch">
           <div class="launch-ring"></div>
