@@ -6,7 +6,10 @@
   <meta name="description" content="Play My CV — an interactive Resume Quest experience.">
   <title>Resume Quest | Turan Ahmadli</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/resume-game.css">
   <script src="js/main.js" defer></script>
+  <script src="js/resume-game.js" defer></script>
+  <script src="js/audio.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -19,8 +22,58 @@
   </header>
 
   <main id="main-content">
-    <section class="page-hero"><p class="eyebrow">INTERACTIVE MODULE</p><h1>Resume Quest</h1><p>The pixel-art mini-game will be built in Stage 6.</p></section>
-    <section class="hud-panel game-placeholder" aria-label="Resume Quest preview"><span class="placeholder-status">MODULE ON STANDBY</span><p>A future-ready flight interface will explore the portfolio through four resume stations.</p><a class="button secondary" href="about.html">View Resume Without Playing</a></section>
+    <section class="game-heading">
+      <div><p class="eyebrow">INTERACTIVE MODULE / 001</p><h1>Resume Quest</h1></div>
+      <a class="button secondary" href="about.html">View Resume Without Playing</a>
+    </section>
+
+    <section class="quest-shell hud-panel" aria-label="Resume Quest game">
+      <div class="quest-hud">
+        <div><span>EXPLORATION</span><strong id="quest-progress-text">0%</strong></div>
+        <div class="quest-progress"><span id="quest-progress-bar"></span></div>
+        <div class="badge-rack" id="badge-rack" aria-label="Achievement badges"></div>
+      </div>
+
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="resume-canvas" width="960" height="540" aria-label="Side-scrolling futuristic Resume Quest environment"></canvas>
+        <div class="interaction-prompt" id="interaction-prompt" aria-live="polite"></div>
+        <div class="game-launch" id="game-launch">
+          <div class="launch-ring"></div>
+          <p>RESUME QUEST</p>
+          <button class="button primary" id="launch-game" type="button">Launch Mission</button>
+        </div>
+        <div class="mission-complete" id="mission-complete" aria-hidden="true">
+          <p class="eyebrow">MISSION COMPLETE</p>
+          <h2>RESUME FULLY EXPLORED</h2>
+          <button class="button primary" id="restart-game" type="button">Restart Mission</button>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-label="Mobile game controls">
+        <div class="touch-dpad">
+          <button type="button" data-key="w" aria-label="Fly up">▲</button>
+          <button type="button" data-key="a" aria-label="Fly left">◀</button>
+          <button type="button" data-key="s" aria-label="Fly down">▼</button>
+          <button type="button" data-key="d" aria-label="Fly right">▶</button>
+        </div>
+        <button class="touch-interact" type="button" data-key="e" aria-label="Interact with station">E</button>
+      </div>
+
+      <div class="game-instructions">
+        <p><strong>FLIGHT:</strong> W / A / S / D or arrow keys</p>
+        <p><strong>INTERACT:</strong> E</p>
+        <p><strong>CLOSE PANEL:</strong> Escape</p>
+      </div>
+    </section>
+
+    <div class="station-dialog" id="station-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" aria-hidden="true">
+      <div class="dialog-hud">
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="Close information panel">×</button>
+        <p class="eyebrow" id="dialog-category">INFORMATION STATION</p>
+        <h2 id="dialog-title">Station</h2>
+        <div id="dialog-content"></div>
+      </div>
+    </div>
   </main>
 
   <footer class="site-footer"><p>© <span id="year"></span> Turan Ahmadli</p><a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a></footer>

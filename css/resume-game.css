@@ -1,0 +1,46 @@
+/* Resume Quest: JARVIS-inspired flying character interface */
+.game-heading { display:flex; align-items:end; justify-content:space-between; margin-bottom:24px; }
+.game-heading h1 { margin-bottom:0; }
+.quest-shell { padding:18px; }
+.quest-hud { min-height:58px; display:grid; grid-template-columns:150px 1fr auto; align-items:center; gap:14px; margin-bottom:12px; }
+.quest-hud > div:first-child { display:flex; align-items:center; justify-content:space-between; color:var(--muted); font-family:var(--font-display); font-size:.55rem; letter-spacing:.08em; }
+.quest-hud strong { color:var(--cyan); font-size:.72rem; }
+.quest-progress { height:5px; overflow:hidden; background:rgba(86,220,255,.12); }
+.quest-progress span { display:block; width:0; height:100%; background:var(--cyan); box-shadow:0 0 14px var(--cyan); transition:width .35s ease; }
+.badge-rack { display:flex; gap:7px; }
+.badge { width:30px; height:30px; display:grid; place-items:center; border:1px solid var(--line); border-radius:50%; color:var(--muted); font-family:var(--font-display); font-size:.5rem; }
+.badge.unlocked { border-color:var(--cyan); color:var(--cyan); background:rgba(86,220,255,.09); box-shadow:0 0 12px rgba(86,220,255,.18); }
+.canvas-wrap { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; border:1px solid var(--line); background:#050914; }
+#resume-canvas { display:block; width:100%; height:100%; }
+.interaction-prompt { position:absolute; left:50%; bottom:24px; z-index:4; transform:translateX(-50%); min-width:190px; padding:9px 12px; border:1px solid var(--cyan); background:rgba(3,5,11,.86); color:var(--cyan-soft); font-family:var(--font-display); font-size:.58rem; letter-spacing:.08em; text-align:center; opacity:0; transition:opacity .2s ease; }
+.interaction-prompt.visible { opacity:1; }
+.game-launch, .mission-complete { position:absolute; inset:0; z-index:8; display:grid; place-content:center; justify-items:center; background:rgba(3,5,11,.82); backdrop-filter:blur(5px); text-align:center; transition:opacity .35s ease, visibility .35s ease; }
+.game-launch.hidden, .mission-complete[aria-hidden="true"] { opacity:0; visibility:hidden; pointer-events:none; }
+.game-launch p { margin:18px 0; font-family:var(--font-display); font-size:.72rem; letter-spacing:.22em; }
+.launch-ring { width:90px; aspect-ratio:1; border:1px solid var(--cyan-dim); border-radius:50%; border-top-color:var(--cyan); box-shadow:0 0 24px rgba(86,220,255,.12); animation:orbit 2s linear infinite; }
+.mission-complete { background:rgba(3,5,11,.72); }
+.mission-complete h2 { color:var(--cyan-soft); text-shadow:0 0 20px rgba(86,220,255,.32); }
+.mission-complete:not([aria-hidden="true"]){ animation:completeFlash 1.2s ease both; }
+@keyframes completeFlash { 0%{background:rgba(86,220,255,.5)} 100%{background:rgba(3,5,11,.72)} }
+.touch-controls { display:none; align-items:center; justify-content:space-between; margin-top:12px; }
+.touch-dpad { display:grid; grid-template-columns:repeat(3,44px); grid-template-rows:repeat(2,44px); }
+.touch-dpad button, .touch-interact { border:1px solid var(--cyan-dim); background:rgba(13,28,50,.88); color:var(--cyan); font-family:var(--font-display); touch-action:none; }
+.touch-dpad button[data-key="w"] { grid-column:2; }
+.touch-dpad button[data-key="a"] { grid-column:1; grid-row:2; }
+.touch-dpad button[data-key="s"] { grid-column:2; grid-row:2; }
+.touch-dpad button[data-key="d"] { grid-column:3; grid-row:2; }
+.touch-interact { width:58px; height:58px; border-radius:50%; }
+.game-instructions { display:flex; gap:20px; padding:12px 4px 0; color:var(--muted); font-size:.68rem; }
+.game-instructions strong { color:var(--cyan-soft); }
+.station-dialog { position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:20px; background:rgba(3,5,11,.78); backdrop-filter:blur(8px); opacity:0; visibility:hidden; transition:opacity .25s ease, visibility .25s ease; }
+.station-dialog.open { opacity:1; visibility:visible; }
+.dialog-hud { position:relative; width:min(560px,100%); min-height:260px; padding:34px; border:1px solid var(--cyan-dim); background:linear-gradient(135deg,rgba(13,28,50,.98),rgba(5,9,20,.98)); box-shadow:0 0 40px rgba(86,220,255,.14); }
+.dialog-hud::before, .dialog-hud::after { content:''; position:absolute; width:22px; height:22px; }
+.dialog-hud::before { left:-1px; top:-1px; border-left:2px solid var(--cyan); border-top:2px solid var(--cyan); }
+.dialog-hud::after { right:-1px; bottom:-1px; border-right:2px solid var(--cyan); border-bottom:2px solid var(--cyan); }
+.dialog-close { position:absolute; right:14px; top:10px; width:38px; height:38px; border:1px solid var(--line); background:transparent; color:var(--cyan); font-size:1.3rem; }
+#dialog-content { color:var(--muted); line-height:1.75; }
+#dialog-content ul { margin:12px 0 0; padding-left:18px; }
+#dialog-content li { margin:7px 0; }
+@media (pointer:coarse),(max-width:680px){ .touch-controls{display:flex;} .game-instructions{display:grid; gap:4px;} }
+@media (max-width:680px){ .game-heading{align-items:flex-start;} .game-heading .button{display:none;} .quest-shell{padding:8px;} .quest-hud{grid-template-columns:120px 1fr;}.badge-rack{display:none}.canvas-wrap{aspect-ratio:4/3}.dialog-hud{padding:28px 22px;} }
