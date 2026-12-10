@@ -1,6 +1,25 @@
 # Turan Ahmadli — JARVIS-Inspired Personal Portfolio
 
-A responsive, cinematic portfolio website created for the ADA University SITE 1101 Individual Project. The design uses a dark navy and cyan interface inspired by JARVIS, with a lightweight Canvas-based flying Resume Quest mini-game.
+A responsive, cinematic engineering portfolio using a premium burgundy, metallic gold, and JARVIS cyan interface. It includes a Canvas-based Resume Quest exploration game with a closed-helmet red and gold armored character.
+
+## Resume Quest
+
+- Premium 2.5D flying armored character
+- Closed helmet with cyan eyes and glowing chest reactor
+- Blue-white dual thruster effects
+- Cinematic nighttime burgundy city and parallax lighting
+- Four holographic resume stations
+- Progress, mini-map, badges, restart, fullscreen, and mission completion
+- No weapons, combat, or enemies
+- The uploaded side-profile photograph is no longer used in the game
+
+## Project Records
+
+- Digital Logic Gates
+- Hour of Code
+- Robotics and Autonomous Navigation
+
+Project descriptions, technologies, contributions, and verified video links are included on the Projects page.
 
 ## Pages
 
@@ -97,7 +116,6 @@ Because paths are relative, the site should work from a repository subpath when 
 Place or replace images in the existing `images/` root folder only:
 
 - `images/profile.jpg.png` — profile photograph
-- `images/face-side.png.jpeg` — side-profile image used by Resume Quest
 - `images/project1.jpg.png` — Project 1 photograph
 - `images/project2.jpg.png` — Hour of Code photograph
 - `images/project3.jpg.png` — Robotics photograph
@@ -106,7 +124,7 @@ Do not rename uploaded files unless the HTML and README references are updated a
 
 ## Missing Content
 
-Some project details remain clearly marked placeholders because verified descriptions, technologies, contributions, and results were not provided. Do not replace them with invented information.
+The three project records contain the verified descriptions, technologies, contributions, and video links supplied for the project. Future academic, work-experience, or project additions should only be included after verification.
 
 The GitHub footer currently links to GitHub until the final repository URL is supplied.
 
