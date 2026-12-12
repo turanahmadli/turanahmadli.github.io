@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a static, responsive university portfolio for Turan Ahmadli, a Bachelor of Science in Electrical and Electronics Engineering (BSEEE) student at ADA University. It presents verified education, technical skills, project records, interests, JARVIS-style navigation, and an interactive Resume Quest mini-game.
+This static portfolio presents Turan Ahmadli's education, engineering skills, university projects, interests, and JARVIS-style portfolio navigation. It is built for ADA University academic submission and includes an interactive Resume Quest mini-game.
 
 The project does not require a backend or database.
 
@@ -15,7 +15,7 @@ The project does not require a backend or database.
 - Evidence-based project reflections
 - Security authorization introduction
 - JARVIS voice recordings and synthesized sound effects
-- Saveable global mute setting
+- Global mute setting saved in the browser
 - Resume Quest keyboard and mobile controls
 - Detailed, scrollable Resume Quest information panels
 - Mission progress, mini-map, achievements, restart, fullscreen, and completion state
@@ -26,7 +26,7 @@ The project does not require a backend or database.
 
 - `index.html` — Home page, featured projects, and AI assistance disclosure
 - `about.html` — Education, technical skills, languages, and interests
-- `projects.html` — Digital Logic Gates, Hour of Code, and Robotics records
+- `projects.html` — Digital Logic Gates, Hour of Code, and Robotics Project records
 - `resume-game.html` — Resume Quest mini-game
 
 ## Technologies
@@ -92,7 +92,7 @@ Newly discovered stations add 25% progress. Reopening a station does not change 
 
 ## AI Assistance
 
-AI-assisted tools supported website planning, HTML/CSS/JavaScript development, interface design, debugging, mini-game development, and testing. AI-generated suggestions were reviewed, edited, tested, and integrated under the owner's academic and technical review. AI tools did not independently create or verify personal qualifications or project results.
+AI-assisted tools helped with planning, HTML/CSS/JavaScript development, interface design, debugging, mini-game development, and testing. I reviewed and edited the suggested code and content before adding it to the site. AI tools did not independently verify academic qualifications or project results.
 
 ## Asset Attribution and Permissions
 

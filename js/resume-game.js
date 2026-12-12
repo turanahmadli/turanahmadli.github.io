@@ -7,6 +7,8 @@
   const W = 960, H = 540, WORLD = 3000, PLATFORM_Y = 430;
   const keys = Object.create(null);
   const unlocked = new Set();
+  const discovered = new Set();
+  const projectiles = [];
   const particles = [];
 
   const progressText = document.querySelector('#quest-progress-text');
@@ -26,59 +28,74 @@
   const fullscreen = document.querySelector('#fullscreen-game');
   const questShell = document.querySelector('.quest-shell');
   const miniMapPlayer = document.querySelector('#mini-map-player');
+  const canvasWrap = document.querySelector('#canvas-wrap');
+  const completionHud = completion?.querySelector('.completion-hud');
+  const completionStatus = document.querySelector('#completion-status');
+  const completionUnlocked = document.querySelector('#completion-unlocked');
+  const completionProgressBar = document.querySelector('#completion-progress-bar');
+  const completionProgressText = document.querySelector('#completion-progress-text');
+  const completionAchievements = document.querySelector('#completion-achievements');
+  const jarvisHud = document.querySelector('#jarvis-hud');
+  const jarvisMessage = document.querySelector('#jarvis-message');
+  const boostIndicator = document.querySelector('#boost-indicator');
+  const suitActivation = document.querySelector('#suit-activation');
+  const suitChecks = document.querySelector('#suit-system-checks');
+  const skipActivation = document.querySelector('#skip-activation');
+  const suitEnergyText = document.querySelector('#suit-energy-text');
+  const suitEnergyBar = document.querySelector('#suit-energy-bar');
+  const suitEnergyContainer = document.querySelector('.suit-energy');
+  const energyWarning = document.querySelector('#energy-warning');
+  const suitFailure = document.querySelector('#suit-failure');
+  const restartFailure = document.querySelector('#restart-failure');
 
   const armor = new Image();
   armor.src = 'images/pixel-hero.svg';
   const stations = [
     {
-      id:'education', x:560, title:'Education', category:'ACADEMIC RECORD', icon:'EDU',
-      content:`<h3>ADA University</h3>
-        <p><strong>Degree:</strong> Bachelor of Science in Electrical and Electronics Engineering (BSEEE).</p>
-        <p><strong>Verified course:</strong> SITE 1101 — Principles of Information Systems.</p>
-        <p>The academic profile documents an engineering background with an emphasis on understanding how hardware and software work together in practical systems.</p>
-        <h3>Academic areas</h3>
-        <ul><li>Engineering fundamentals and technical problem-solving.</li><li>Digital logic, electronic circuits, Boolean logic, and circuit testing.</li><li>Programming concepts, algorithms, sensors, and conditional navigation.</li><li>Team-based engineering implementation and laboratory testing.</li></ul>
-        <h3>Academic projects</h3>
-        <p>Engineering work includes the Digital Logic Gates, Hour of Code, and Robotics and Autonomous Navigation projects documented in this archive.</p>`
+      id:'education', x:560, y:430, title:'Education', category:'ACADEMIC RECORD', icon:'EDU',
+      content:`<h3>Education</h3><p>I study Electrical and Electronics Engineering at ADA University.</p><ul><li>Degree: BSEEE.</li><li>My academic focus includes digital logic, electronics, programming, and robotics.</li><li>I use team projects to test technical ideas and develop practical engineering skills.</li></ul>`
     },
     {
-      id:'skills', x:1180, title:'Technical Skills', category:'CAPABILITY DATABASE', icon:'SYS',
-      content:`<h3>SolidWorks</h3><p>Used for 3D design and engineering modelling. It provides practical experience with creating technical models and visualising engineering components.</p>
-        <h3>Microsoft Office</h3><p>Used for productivity, document preparation, presentations, reports, and organizing project information.</p>
-        <h3>Adobe Photoshop</h3><p>Used for digital image editing and graphic preparation, including visual materials for presentations and project work.</p>
-        <h3>Hardware and software systems</h3><p>The portfolio records an engineering interest in how hardware and software interact to create practical and innovative systems.</p>
-        <h3>Programming and robotics experience</h3><p>Project work includes introducing programming concepts and algorithms during a 40-minute class, plus developing, modifying, and testing robot navigation code using reflected-light measurements and motor control.</p>
-        <h3>Web development</h3><p>This portfolio uses HTML, CSS, JavaScript, and Git/GitHub. AI-assisted tools supported planning, implementation, debugging, and testing; final decisions and verified content remained under my review.</p>
-        <h3>Practical applications documented</h3><ul><li>Digital circuit design and electronic testing.</li><li>Presentation design and guided coding exercises.</li><li>Sensor-based navigation, debugging, and engineering problem-solving.</li></ul>`
+      id:'skills', x:1180, y:300, title:'Technical Skills', category:'CAPABILITY DATABASE', icon:'SYS',
+      content:`<h3>Technical Skills</h3><ul><li><strong>SolidWorks:</strong> I use it for 3D design and engineering modelling.</li><li><strong>Microsoft Office:</strong> I use it for documents, reports, and presentations.</li><li><strong>Adobe Photoshop:</strong> I use it for images and visual project work.</li><li><strong>Hardware and software:</strong> I use both to understand and build practical systems.</li></ul>`
     },
     {
-      id:'projects', x:1810, title:'Projects', category:'MISSION ARCHIVE', icon:'M03',
-      content:`<div class="project-record">
-          <img src="images/project1.png" alt="Digital Logic Gates project circuit">
-          <div><h3>Digital Logic Gates</h3><p><strong>Overview:</strong> Designed, built, and tested digital logic gate circuits covering NOT, AND, OR, and XOR gates through Boolean logic and practical electronic circuit work.</p><p><strong>Personal contribution — 25%:</strong> Designed and built the NOT, AND, and OR gate circuits, connected the electronic components, and tested their functionality.</p><p><strong>Technologies:</strong> Digital logic gates, electronic circuits, Boolean logic, and circuit testing.</p><p><strong>Skills developed:</strong> Circuit design, practical problem-solving, electronic testing, and team collaboration.</p><p><strong>Team note:</strong> Collaborated with Group 43 on the bonus XOR gate project.</p><p><a href="https://youtu.be/lxGVRgjH0dI" target="_blank" rel="noopener noreferrer">Watch Project Video ↗</a></p></div>
-        </div>
-        <div class="project-record">
-          <img src="images/project2.png" alt="Hour of Code session at Kaspi Lyceum">
-          <div><h3>Hour of Code</h3><p><strong>Overview:</strong> Organized a 40-minute Hour of Code session at Kaspi Lyceum on December 2, 2026 for 14 fifth-grade students, introducing programming concepts and practical coding exercises.</p><p><strong>Personal contribution — 50%:</strong> Designed the ADA University presentation, prepared visual materials, explained programming concepts and algorithms, and guided students through practical coding exercises.</p><p><strong>Technologies:</strong> Bug Arena, algorithms, digital presentations, and interactive coding.</p><p><strong>Skills developed:</strong> Public speaking, teaching and communication, presentation design, and teamwork.</p><p><a href="https://youtu.be/Rj4dnbOZJig" target="_blank" rel="noopener noreferrer">Watch Project Video ↗</a> · <a href="https://kaspiliseyi.edu.az/az/news/mektebliler-ucun-hour-of-code-sessiyasi-916" target="_blank" rel="noopener noreferrer">Official Publication ↗</a></p></div>
-        </div>
-        <div class="project-record">
-          <img src="images/project3.png" alt="Robotics autonomous navigation project">
-          <div><h3>Robotics and Autonomous Navigation</h3><p><strong>Overview:</strong> Programmed a robot to navigate a predefined path using reflected-light intensity measurements and motor control, testing movement, turns, and conditional navigation in laboratory sessions.</p><p><strong>Personal contribution — 33.3%:</strong> Contributed to developing, implementing, modifying, and testing navigation code and helped troubleshoot movement and turning problems.</p><p><strong>Technical approach:</strong> Reflected-light detection used the color sensor to read environmental intensity, while motor commands controlled movement and turning. Conditional statements and continuous loops directed the navigation behavior.</p><p><strong>Laboratory difficulties:</strong> Equipment and connectivity issues were encountered and addressed through continued implementation and troubleshooting.</p><p><strong>Completed result:</strong> The team successfully recorded the robot navigating the simple path. No verified evidence in the existing record confirms completion of an additional Complex Path objective.</p><p><strong>Technologies:</strong> Robot programming, color sensors, reflected light, motor control, conditional statements, and continuous loops.</p><p><strong>Skills developed:</strong> Robotics programming, debugging, sensor-based navigation, and engineering problem-solving.</p><p><a href="https://youtu.be/RryWq4FS3So" target="_blank" rel="noopener noreferrer">Watch Project Video ↗</a></p></div>
-        </div>`
+      id:'projects', x:1810, y:220, title:'Projects', category:'MISSION ARCHIVE', icon:'M03',
+      content:`<h3>University Projects</h3><ul><li><strong>Digital Logic Gates:</strong> I built and tested logic circuits. My contribution is 25%.</li><li><strong>Hour of Code:</strong> I helped prepare and teach practical coding activities. My contribution is 50%.</li><li><strong>Robotics Project:</strong> I helped test robot code and movement. My contribution is 33.3%.</li></ul>`
     },
     {
-      id:'interests', x:2440, title:'Interests and Experience', category:'INTEREST MATRIX', icon:'EXP',
-      content:`<h3>Focus areas</h3><ul><li>Space technologies.</li><li>Satellite systems.</li><li>Automotive engineering.</li><li>Engineering innovation.</li><li>Sales and negotiation.</li></ul>
-        <h3>Relevant activities and experience</h3><p>Organized and participated in the Hour of Code session for fifth-grade students, explaining programming concepts and guiding practical exercises.</p>
-        <p>Collaborated on digital logic and electronics circuit work, including circuit design and testing.</p>
-        <p>Contributed to robotics laboratory work involving sensor-based movement, debugging, and navigation code.</p>
-        <h3>Engineering direction</h3><p>The website describes strong curiosity about how hardware and software work together to create practical and innovative systems, especially in future-focused engineering fields.</p>
-        <p>No additional work experience or qualifications are claimed beyond the activities documented above.</p>`
+      id:'interests', x:2440, y:390, title:'Interests and Experience', category:'INTEREST MATRIX', icon:'EXP',
+      content:`<h3>Interests</h3><ul><li>Space technologies</li><li>Satellite systems</li><li>Automotive engineering</li><li>Engineering innovation</li><li>Sales and negotiation</li></ul><p>I am interested in how engineering, sensors, software, and mechanical systems work together in practical projects.</p>`
     }
   ];
 
-  const player = { x:170, y:PLATFORM_Y, vx:0, vy:0, facing:1, tilt:0 };
+  const player = { x:170, y:PLATFORM_Y, vx:0, vy:0, facing:1, tilt:0, passiveDescent:false };
+  const companion = { x:122, y:PLATFORM_Y, vx:0, vy:0, facing:1, phase:0, flying:false };
+  const secretStation = {
+    id:'classified-06', x:2080, y:205, discovered:false,
+    title:'CLASSIFIED FILE 06', category:'CLASSIFIED SIGNAL',
+    content:`<h3>CLASSIFIED FILE 06</h3><div class="saturn-art" aria-label="Animated pixel-art Saturn"><span class="ring"></span><span class="planet"></span></div><ul><li><strong>Favorite planet:</strong> Saturn.</li><li><strong>Favorite number:</strong> 6.</li><li>Interest in space technologies.</li><li>Interest in satellite systems.</li><li>Interest in future engineering innovations.</li></ul>`
+  };
+  const achievements = new Set();
   let camera = 0, running = false, dialogOpen = false, last = performance.now();
+  let completionStarted=false, completionPhase='idle', completionStart=0, completionTimers=[];
+  let blastCooldown = 0;
+  let unlockNoticeTimer = 0;
+  let jarvisTimer=0;
+  let lastJarvisMessage='';
+  let petting=0;
+  let petCooldown=0;
+  let boostActive=false;
+  let boostWasActive=false;
+  let activationTimer=0;
+  let activationStep=0;
+  let suitEnergy=100;
+  let lowEnergyWarned=false;
+  let criticalEnergyWarned=false;
+  let rechargeEffect=0;
+  let suitShutdown=0;
+  let failureTimer=0;
+  let gravityGrace=0;
 
   const icons = { education:'EDU', skills:'SYS', projects:'M03', interests:'EXP' };
   badgeRack.innerHTML = '<span class="station-counter" id="station-counter-inline">0 / 4 STATIONS</span>' + stations.map(s =>
@@ -87,26 +104,93 @@
 
   stations.forEach(s => {
     const marker = document.querySelector(`[data-map="${s.id}"]`);
-    if (marker) marker.style.left = `${s.x / WORLD * 100}%`;
+    if (marker) {
+      marker.style.left = `${s.x / WORLD * 100}%`;
+      marker.style.top = `${Math.max(1,Math.min(9,(s.y-205)/25))}px`;
+      marker.title = s.title;
+    }
   });
 
+  function getLandingSurface(x) {
+    let surface=PLATFORM_Y;
+    for (const platform of [
+      {x:1180,y:300,width:54},
+      {x:1810,y:220,width:54},
+      {x:2080,y:205,width:54},
+      {x:2440,y:390,width:54}
+    ]) {
+      if (Math.abs(x-platform.x)<=platform.width && platform.y<surface) surface=platform.y;
+    }
+    return surface;
+  }
+
   function updateProgress() {
-    const percent = unlocked.size * 25;
+    const percent = discovered.size * 25;
     progressText.textContent = `${percent}%`;
     progressBar.style.width = `${percent}%`;
     const counter = document.querySelector('#station-counter-inline');
-    if (counter) counter.textContent = `${unlocked.size} / 4 STATIONS`;
+    if (counter) counter.textContent = `${discovered.size} / 4 STATIONS`;
     stations.forEach(s => {
       const badge = document.querySelector(`[data-badge="${s.id}"]`);
-      badge?.classList.toggle('unlocked', unlocked.has(s.id));
+      badge?.classList.toggle('unlocked', discovered.has(s.id));
       const state = badge?.querySelector('.badge-state');
-      if (state) state.textContent = unlocked.has(s.id) ? '✓' : 'LOCK';
-      document.querySelector(`[data-map="${s.id}"]`)?.classList.toggle('discovered', unlocked.has(s.id));
+      if (state) state.textContent = discovered.has(s.id) ? '✓' : 'LOCK';
+      document.querySelector(`[data-map="${s.id}"]`)?.classList.toggle('discovered', discovered.has(s.id));
     });
-    if (percent === 100) setTimeout(() => {
-      completion.setAttribute('aria-hidden','false');
-      window.JarvisAudio?.success();
-    }, 500);
+  }
+
+  function updateEnergyHUD() {
+    const energy=Math.max(0,Math.min(100,suitEnergy));
+    if(suitEnergyText) suitEnergyText.textContent=`${Math.ceil(energy)}%`;
+    if(suitEnergyBar) {
+      suitEnergyBar.style.width=`${energy}%`;
+      suitEnergyBar.style.background=energy>=50?'#54ddf5':energy>=20?'#d4af37':'#ff5b66';
+      suitEnergyBar.style.boxShadow=`0 0 10px ${energy>=50?'#54ddf5':energy>=20?'#d4af37':'#ff5b66'}`;
+    }
+    suitEnergyContainer?.classList.toggle('energy-low',energy<50&&energy>=20);
+    suitEnergyContainer?.classList.toggle('energy-critical',energy<20);
+
+    if(energy<10) {
+      if(energyWarning) energyWarning.textContent='CRITICAL ENERGY — FIND A STATION';
+      if(!criticalEnergyWarned) {
+        criticalEnergyWarned=true;
+        lowEnergyWarned=true;
+        window.JarvisAudio?.warning?.();
+      }
+    } else if(energy<20) {
+      if(energyWarning) energyWarning.textContent='WARNING: LOW ENERGY';
+      if(!lowEnergyWarned) {
+        lowEnergyWarned=true;
+        window.JarvisAudio?.warning?.();
+      }
+    } else {
+      if(energyWarning) energyWarning.textContent='';
+      lowEnergyWarned=false;
+      criticalEnergyWarned=false;
+    }
+  }
+
+  function rechargeSuitEnergy() {
+    suitEnergy=100;
+    rechargeEffect=1;
+    lowEnergyWarned=false;
+    criticalEnergyWarned=false;
+    updateEnergyHUD();
+    showJarvis('ENERGY FULLY RESTORED',2.8);
+    window.JarvisAudio?.charge?.();
+  }
+
+  function triggerSuitFailure() {
+    if(suitShutdown>0) return;
+    suitShutdown=1.8;
+    failureTimer=5;
+    running=false;
+    boostActive=false;
+    keys.w=false;keys.a=false;keys.s=false;keys.d=false;keys.shift=false;
+    boostIndicator?.classList.remove('active');
+    canvasWrap?.classList.remove('boosting');
+    window.JarvisAudio?.thrusterStop();
+    window.JarvisAudio?.shutdown?.();
   }
 
   function openStation(station) {
@@ -118,26 +202,141 @@
     dialog.classList.add('open');
     dialog.setAttribute('aria-hidden','false');
     window.JarvisAudio?.hologram();
-    if (!unlocked.has(station.id)) {
-      unlocked.add(station.id);
+    if (!discovered.has(station.id)) {
+      discovered.add(station.id);
       updateProgress();
+      updateEnergyHUD();
       window.JarvisAudio?.achievement();
+      showJarvis('Data successfully recovered.');
     }
+    rechargeSuitEnergy();
   }
 
   function closeDialog() {
     dialogOpen = false;
     dialog.classList.remove('open');
     dialog.setAttribute('aria-hidden','true');
+    if (discovered.size === stations.length && !completionStarted) startMissionCompletion();
+  }
+
+  function spawnCompletionParticles() {
+    for (let i=0;i<30;i++) {
+      const angle=(Math.PI*2*i/30)+(Math.random()*0.12);
+      const speed=45+Math.random()*110;
+      particles.push({
+        x:player.x+Math.cos(angle)*12,
+        y:player.y-60+Math.sin(angle)*12,
+        vx:Math.cos(angle)*speed,
+        vy:Math.sin(angle)*speed,
+        life:1,
+        size:2+Math.random()*4,
+        color:i%4===0?'#d4af37':'#54ddf5'
+      });
+    }
+  }
+
+  function startMissionCompletion() {
+    showJarvis('Mission complete.',3.5);
+    completionStarted=true;
+    completionPhase='mechanical';
+    completionStart=performance.now();
+    running=false;
+    dialogOpen=false;
+    keys.w=false;keys.a=false;keys.s=false;keys.d=false;
+    window.JarvisAudio?.thrusterStop();
+    window.JarvisAudio?.missionMechanical();
+    completion?.setAttribute('aria-hidden','false');
+    canvasWrap?.classList.add('completion-active');
+    completionHud?.classList.remove('verification','complete','results');
+    if (completionStatus) completionStatus.textContent='MECHANICAL SYSTEMS LOCKING';
+    if (completionProgressBar) completionProgressBar.style.width='100%';
+    if (completionProgressText) completionProgressText.textContent='100%';
+    if (completionUnlocked) completionUnlocked.textContent='';
+
+    completionTimers.push(setTimeout(() => {
+      completionPhase='verification';
+      completionHud?.classList.add('verification');
+      if (completionStatus) completionStatus.textContent='SYSTEM VERIFICATION';
+      if (completionUnlocked) completionUnlocked.textContent='ALL DATA MODULES UNLOCKED';
+      window.JarvisAudio?.missionScan();
+    },1000));
+
+    completionTimers.push(setTimeout(() => {
+      completionPhase='completion';
+      completionHud?.classList.remove('verification');
+      completionHud?.classList.add('complete');
+      if (completionStatus) completionStatus.textContent='MISSION AUTHORIZATION CONFIRMED';
+      spawnCompletionParticles();
+      window.JarvisAudio?.missionImpact();
+    },2000));
+
+    completionTimers.push(setTimeout(() => {
+      completionPhase='results';
+      completionHud?.classList.add('results');
+      if (completionStatus) completionStatus.textContent='100% EXPLORATION';
+      if (completionProgressText) completionProgressText.textContent='100%';
+      if (completionAchievements) {
+        completionAchievements.innerHTML=stations.map(s => `<span class="completion-achievement">${s.icon}<br>✓</span>`).join('') +
+          [...achievements].map(name => `<span class="completion-achievement">★<br>${name}</span>`).join('');
+      }
+    },4000));
   }
 
   function reset() {
+    completionTimers.forEach(timer => clearTimeout(timer));
+    completionTimers.length=0;
+    completionStarted=false;
+    completionPhase='idle';
+    running=true;
+    canvasWrap?.classList.remove('completion-active');
+    window.JarvisAudio?.thrusterStop();
+    window.JarvisAudio?.stopVoice();
+    Object.keys(keys).forEach(k=>keys[k]=false);
+    completionHud?.classList.remove('verification','complete','results');
+    completion?.setAttribute('aria-hidden','true');
+    if (completionStatus) completionStatus.textContent='MECHANICAL SYSTEMS LOCKING';
+    if (completionUnlocked) completionUnlocked.textContent='';
+    if (completionAchievements) completionAchievements.innerHTML='';
+    if (completionProgressBar) completionProgressBar.style.width='0%';
+    if (completionProgressText) completionProgressText.textContent='0%';
     unlocked.clear();
-    Object.assign(player,{x:170,y:PLATFORM_Y,vx:0,vy:0,facing:1,tilt:0});
+    discovered.clear();
+    secretStation.discovered=false;
+    achievements.clear();
+    projectiles.length=0;
+    particles.length=0;
+    blastCooldown=0;
+    unlockNoticeTimer=0;
+    petting=0;
+    petCooldown=0;
+    boostActive=false;
+    boostWasActive=false;
+    activationTimer=0;
+    activationStep=0;
+    suitEnergy=100;
+    lowEnergyWarned=false;
+    criticalEnergyWarned=false;
+    rechargeEffect=0;
+    suitShutdown=0;
+    failureTimer=0;
+    gravityGrace=0;
+    suitFailure?.classList.remove('active');
+    suitFailure?.setAttribute('aria-hidden','true');
+    boostWasActive=false;
+    lastJarvisMessage='';
+    jarvisHud?.classList.remove('visible');
+    suitActivation?.classList.remove('active');
+    suitActivation?.setAttribute('aria-hidden','true');
+    boostIndicator?.classList.remove('active');
+    canvasWrap?.classList.remove('boosting');
+    stations.forEach(s => { s.dissipation=0; s.dissipationStart=0; });
+    Object.assign(player,{x:170,y:PLATFORM_Y,vx:0,vy:0,facing:1,tilt:0,passiveDescent:false});
+    Object.assign(companion,{x:122,y:PLATFORM_Y,vx:0,vy:0,facing:1,phase:0,flying:false});
     camera = 0;
     particles.length = 0;
     completion.setAttribute('aria-hidden','true');
     updateProgress();
+    updateEnergyHUD();
   }
 
   function keyName(e) {
@@ -148,16 +347,123 @@
     return e.key.toLowerCase();
   }
 
+  function fireEnergyBlast() {
+    if (!running || dialogOpen || blastCooldown>0) return;
+    projectiles.push({
+      x:player.x+player.facing*34,
+      y:player.y-58,
+      vx:player.facing*620,
+      life:.92
+    });
+    blastCooldown=.38;
+    window.JarvisAudio?.energyBlast();
+  }
+
+  function showJarvis(message,duration=2.4) {
+    if (!jarvisHud || !jarvisMessage || message===lastJarvisMessage) return;
+    lastJarvisMessage=message;
+    jarvisMessage.textContent=message;
+    jarvisHud.classList.add('visible');
+    jarvisTimer=duration;
+  }
+
+  function unlockAchievement(name) {
+    if (achievements.has(name)) return;
+    achievements.add(name);
+    showJarvis(name);
+  }
+
+  function petCompanion() {
+    if (!running || dialogOpen || petting>0 || petCooldown>0) return;
+    petting=1.8;
+    petCooldown=2.2;
+    companion.vx=0;
+    companion.vy=0;
+    player.vx=0;
+    player.vy=0;
+    keys.w=false;keys.a=false;keys.s=false;keys.d=false;
+    companion.facing=player.facing;
+    for(let i=0;i<12;i++) {
+      particles.push({
+        x:companion.x+(Math.random()-.5)*20,
+        y:companion.y-48-Math.random()*18,
+        vx:(Math.random()-.5)*24,
+        vy:-18-Math.random()*24,
+        life:.8+Math.random()*.5,
+        size:2+Math.random()*2,
+        color:'#ff8fb5'
+      });
+    }
+    window.JarvisAudio?.pet?.();
+    unlockAchievement('LOYAL COMPANION');
+  }
+
+  function openSecretStation() {
+    if (dialogOpen) return;
+    if (!secretStation.discovered) {
+      secretStation.discovered=true;
+      unlockAchievement('SECRET FILE DISCOVERED');
+    }
+    dialogOpen=true;
+    dialogCategory.textContent=secretStation.category;
+    dialogTitle.textContent=secretStation.title;
+    dialogContent.innerHTML=secretStation.content;
+    dialog.classList.add('open');
+    dialog.setAttribute('aria-hidden','false');
+    showJarvis('Data successfully recovered.');
+    window.JarvisAudio?.secret?.();
+  }
+
+  function finishSuitActivation() {
+    activationTimer=0;
+    suitActivation?.classList.remove('active');
+    suitActivation?.setAttribute('aria-hidden','true');
+    running=true;
+    showJarvis('All systems operational.',2.6);
+    window.JarvisAudio?.thrusterStart();
+    setTimeout(()=>window.JarvisAudio?.thrusterStop(),300);
+  }
+
+  function startSuitActivation() {
+    activationStep=0;
+    activationTimer=2.6;
+    suitActivation?.classList.add('active');
+    suitActivation?.setAttribute('aria-hidden','false');
+    if(suitChecks) suitChecks.textContent='INITIALIZING SUIT';
+    running=false;
+    showJarvis('New objective detected.',2.2);
+    window.JarvisAudio?.suitActivation?.();
+  }
+
   window.addEventListener('keydown', e => {
     const k = keyName(e);
-    if (['w','a','s','d','e'].includes(k)) { e.preventDefault(); keys[k] = true; }
+    if (['w','a','s','d','e','f','p','shift'].includes(k)) { e.preventDefault(); keys[k] = true; }
+    if (k==='f' && !e.repeat) fireEnergyBlast();
+    if (k==='p' && !e.repeat) petCompanion();
+    if (k==='e' && !e.repeat && running && !dialogOpen) {
+      const near=stations.find(s => unlocked.has(s.id) && s.dissipation<=0 && Math.abs(s.x-player.x)<72 && Math.abs(s.y-player.y)<72);
+      if (near) openStation(near);
+      else if (Math.abs(secretStation.x-player.x)<72 && Math.abs(secretStation.y-player.y)<72) openSecretStation();
+      keys.e=false;
+    }
     if (e.key === 'Escape') closeDialog();
   });
   window.addEventListener('keyup', e => { keys[keyName(e)] = false; });
 
   document.querySelectorAll('[data-key]').forEach(button => {
     const k = button.dataset.key;
-    const down = e => { e.preventDefault(); keys[k] = true; };
+    const down = e => {
+      e.preventDefault();
+      keys[k] = true;
+      if (k==='f') fireEnergyBlast();
+      if (k==='p') petCompanion();
+      if (k==='e' && running && !dialogOpen) {
+        const near=stations.find(s => unlocked.has(s.id) && s.dissipation<=0 && Math.abs(s.x-player.x)<72 && Math.abs(s.y-player.y)<72);
+        if (near) openStation(near);
+        else if (Math.abs(secretStation.x-player.x)<72 && Math.abs(secretStation.y-player.y)<72) openSecretStation();
+        keys.e=false;
+      }
+    };
     const up = e => { e.preventDefault(); keys[k] = false; };
     button.addEventListener('pointerdown',down);
     button.addEventListener('pointerup',up);
@@ -167,39 +473,179 @@
 
   launchButton?.addEventListener('click', () => {
     launch.classList.add('hidden');
-    running = true;
-    window.JarvisAudio?.activation();
+    startSuitActivation();
   });
+  skipActivation?.addEventListener('click', finishSuitActivation);
   restartButton?.addEventListener('click', reset);
   restartTop?.addEventListener('click', reset);
+  restartFailure?.addEventListener('click', reset);
   dialogClose?.addEventListener('click', closeDialog);
   fullscreen?.addEventListener('click', () => {
     if (!document.fullscreenElement) questShell?.requestFullscreen?.();
     else document.exitFullscreen?.();
   });
 
+  function updateCompanion(dt) {
+    let targetX=player.x-player.facing*48;
+    let targetY=player.y;
+    let followFlying=player.y<PLATFORM_Y-8 || Math.abs(player.vy)>18;
+
+    if (completionStarted) {
+      targetX=player.x+player.facing*46;
+      targetY=player.y;
+      followFlying=false;
+    } else if (dialogOpen) {
+      targetX=player.x-player.facing*48;
+      targetY=player.y;
+    }
+
+    targetX=Math.max(70,Math.min(WORLD-70,targetX));
+    targetY=Math.max(205,Math.min(PLATFORM_Y,targetY));
+    const companionFollow=boostActive?11.5:5.5;
+    companion.vx+=(targetX-companion.x)*Math.min(1,dt*companionFollow);
+    companion.vy+=(targetY-companion.y)*Math.min(1,dt*(boostActive?9:6));
+    companion.vx*=Math.pow(.12,dt);
+    companion.vy*=Math.pow(.12,dt);
+    companion.x+=companion.vx*dt;
+    companion.y+=companion.vy*dt;
+    const companionLanding=getLandingSurface(companion.x);
+    if(companion.y>companionLanding) {
+      companion.y=companionLanding;
+      companion.vy=0;
+    }
+
+    const horizontalDelta=targetX-companion.x;
+    if (Math.abs(horizontalDelta)>2) companion.facing=horizontalDelta>0?1:-1;
+    else if (dialogOpen || completionStarted) companion.facing=player.facing;
+
+    companion.flying=followFlying && !dialogOpen;
+    companion.phase+=dt*(Math.abs(companion.vx)+Math.abs(companion.vy)>20?10:2);
+  }
+
   function update(dt) {
-    if (!running || dialogOpen) return;
+    rechargeEffect=Math.max(0,rechargeEffect-dt);
+    if(suitShutdown>0) {
+      suitShutdown-=dt;
+      if(suitShutdown<=0 && !suitFailure?.classList.contains('active')) {
+        suitFailure?.classList.add('active');
+        suitFailure?.setAttribute('aria-hidden','false');
+      }
+      if(failureTimer<=0) reset();
+      return;
+    }
+    if(failureTimer>0 && suitFailure?.classList.contains('active')) {
+      failureTimer-=dt;
+      if(failureTimer<=0) reset();
+      return;
+    }
+    if (activationTimer>0) {
+      activationTimer-=dt;
+      const elapsed=2.6-activationTimer;
+      const step=elapsed<.65?0:elapsed<1.3?1:elapsed<1.95?2:3;
+      if(step!==activationStep) {
+        activationStep=step;
+        if(suitChecks) suitChecks.textContent=['INITIALIZING SUIT','POWER SYSTEM ONLINE','FLIGHT SYSTEM READY','ALL SYSTEMS OPERATIONAL'][step];
+      }
+      if(activationTimer<=0) finishSuitActivation();
+      return;
+    }
+    if(jarvisTimer>0) {
+      jarvisTimer-=dt;
+      if(jarvisTimer<=0) jarvisHud?.classList.remove('visible');
+    }
+    petCooldown=Math.max(0,petCooldown-dt);
+    petting=Math.max(0,petting-dt);
+
+    if (completionStarted) {
+      updateCompanion(dt);
+      particles.forEach(p => {
+        p.x += p.vx*dt;
+        p.y += p.vy*dt;
+        p.vx *= Math.pow(.8,dt);
+        p.vy += 24*dt;
+        p.life -= dt*.7;
+        p.size *= Math.pow(.992,dt*60);
+      });
+      for (let i=particles.length-1;i>=0;i--) if (particles[i].life<=0) particles.splice(i,1);
+      return;
+    }
+    if (!running) return;
+    updateCompanion(dt);
+    if (dialogOpen) return;
+    if(petting>0) {
+      player.vx*=Math.pow(.02,dt);
+      player.vy*=Math.pow(.02,dt);
+      boostActive=false;
+      companion.x+=(player.x-player.facing*32-companion.x)*Math.min(1,dt*8);
+      companion.y+=(player.y-companion.y)*Math.min(1,dt*8);
+    }
     let dx = 0, dy = 0;
     if (keys.a) dx--;
     if (keys.d) dx++;
     if (keys.w) dy--;
     if (keys.s) dy++;
+    if (petting>0) {
+      dx=0;dy=0;boostActive=false;
+    }
     if (dx || dy) {
       const l = Math.hypot(dx,dy);
       dx /= l; dy /= l;
-      player.vx += (dx * 220 - player.vx) * Math.min(1,dt * 8);
-      player.vy += (dy * 170 - player.vy) * Math.min(1,dt * 8);
+      boostActive=!!keys.shift && (Math.abs(dx)>0 || Math.abs(dy)>0);
+      if(boostActive&&!boostWasActive) window.JarvisAudio?.boost?.();
+      if(!boostActive&&boostWasActive) window.JarvisAudio?.navigation?.();
+      boostWasActive=boostActive;
+      const speedMultiplier=boostActive?2.3:1;
+      player.vx += (dx * 220 * speedMultiplier - player.vx) * Math.min(1,dt * 8);
+      player.vy += (dy * 170 * speedMultiplier - player.vy) * Math.min(1,dt * 8);
       if (dx) player.facing = dx > 0 ? 1 : -1;
       window.JarvisAudio?.thrusterStart();
     } else {
+      boostActive=false;
       player.vx *= Math.pow(.004,dt);
       player.vy *= Math.pow(.004,dt);
-      window.JarvisAudio?.thrusterStop();
+      if(player.y>=getLandingSurface(player.x)-2) window.JarvisAudio?.thrusterStop();
+      else if(!keys.w) window.JarvisAudio?.thrusterStart();
     }
+    const previousY=player.y;
     player.x = Math.max(70,Math.min(WORLD-70,player.x + player.vx * dt));
-    player.y = Math.max(205,Math.min(PLATFORM_Y,player.y + player.vy * dt));
+    if(!keys.w && !keys.s) {
+      if(player.y<getLandingSurface(player.x)-2) {
+        gravityGrace=Math.min(.35,gravityGrace+dt);
+        player.vy+=Math.min(74,28+gravityGrace*95)*dt;
+      } else {
+        player.vy*=Math.pow(.02,dt);
+      }
+    } else if(keys.s) {
+      player.vy=Math.min(170,player.vy+74*dt);
+    } else {
+      player.vy=Math.max(-170,player.vy-220*dt);
+      player.vy=Math.min(player.vy,80);
+    }
+
+    player.y += player.vy*dt;
+    player.y=Math.max(205,player.y);
+    const landingSurface=getLandingSurface(player.x);
+    if(previousY<=landingSurface && player.y>=landingSurface && player.vy>=0) {
+      player.y=landingSurface;
+      player.vy=0;
+    }
+    if(player.y>landingSurface && player.vy>0) {
+      player.y=landingSurface;
+      player.vy=0;
+    }
+    player.passiveDescent=!keys.w&&!keys.s&&player.vy>0&&player.y<landingSurface;
     player.tilt += ((player.vx / 900) - player.tilt) * Math.min(1,dt * 7);
+    if(!completionStarted && !dialogOpen && suitShutdown<=0) {
+      const landingSurface=getLandingSurface(player.x);
+      const isAirborne=player.y<landingSurface-2;
+      if(isAirborne) {
+        suitEnergy=Math.max(0,suitEnergy-(boostActive?2:1)*dt);
+        updateEnergyHUD();
+        if(suitEnergy<=0) triggerSuitFailure();
+      }
+    }
+    boostIndicator?.classList.toggle('active',boostActive);
+    canvasWrap?.classList.toggle('boosting',boostActive);
 
     if (Math.abs(player.vx) > 18 || Math.abs(player.vy) > 18) {
       for (let i=0;i<3;i++) particles.push({
@@ -217,14 +663,81 @@
     });
     for (let i=particles.length-1;i>=0;i--) if (particles[i].life <= 0) particles.splice(i,1);
 
+    blastCooldown = Math.max(0,blastCooldown-dt);
+    if (keys.f && blastCooldown <= 0) {
+      projectiles.push({
+        x:player.x+player.facing*34,
+        y:player.y-58,
+        vx:player.facing*620,
+        life:.92
+      });
+      blastCooldown=.38;
+      keys.f=false;
+      window.JarvisAudio?.energyBlast();
+    }
+
+    for (let i=projectiles.length-1;i>=0;i--) {
+      const projectile=projectiles[i];
+      projectile.x+=projectile.vx*dt;
+      projectile.life-=dt;
+      let hit=false;
+      for (const station of stations) {
+        if (unlocked.has(station.id) || station.dissipation>0) continue;
+        const robotY=station.y-58;
+        if (Math.abs(projectile.x-station.x)<46 && Math.abs(projectile.y-robotY)<64) {
+          unlocked.add(station.id);
+          station.dissipation=.72;
+          station.dissipationStart=performance.now();
+          hit=true;
+          unlockNoticeTimer=1.5;
+          showJarvis('Station unlocked.');
+          prompt.textContent='STATION UNLOCKED';
+          prompt.classList.add('visible');
+          window.JarvisAudio?.activation();
+          for (let j=0;j<18;j++) {
+            particles.push({
+              x:station.x+(Math.random()-.5)*50,
+              y:robotY+(Math.random()-.5)*50,
+              vx:(Math.random()-.5)*150,
+              vy:(Math.random()-.5)*150,
+              life:.7+Math.random()*.4,
+              size:2+Math.random()*4,
+              color:j%3===0?'#67f5c2':'#54ddf5'
+            });
+          }
+          break;
+        }
+      }
+      if (hit || projectile.life<=0 || projectile.x<-80 || projectile.x>WORLD+80) projectiles.splice(i,1);
+    }
+
+    stations.forEach(s => {
+      if (s.dissipation>0) s.dissipation=Math.max(0,s.dissipation-dt);
+    });
+    if (unlockNoticeTimer>0) {
+      unlockNoticeTimer-=dt;
+      if (unlockNoticeTimer<=0) prompt.classList.remove('visible');
+    }
+
     if (keys.e) {
-      const near = stations.find(s => Math.hypot(s.x-player.x,PLATFORM_Y-60-player.y)<125);
+      const near = stations.find(s => unlocked.has(s.id) && s.dissipation<=0 && Math.abs(s.x-player.x)<72 && Math.abs(s.y-player.y)<72);
       if (near) openStation(near);
+      else if (Math.abs(secretStation.x-player.x)<72 && Math.abs(secretStation.y-player.y)<72) openSecretStation();
       keys.e = false;
     }
-    const near = stations.find(s => Math.hypot(s.x-player.x,PLATFORM_Y-60-player.y)<125);
-    prompt.textContent = '';
-    prompt.classList.remove('visible');
+    const near = stations.find(s => unlocked.has(s.id) && s.dissipation<=0 && Math.abs(s.x-player.x)<72 && Math.abs(s.y-player.y)<72);
+    const nearSecret=Math.abs(secretStation.x-player.x)<72 && Math.abs(secretStation.y-player.y)<72;
+    if (near && unlockNoticeTimer<=0) {
+      prompt.textContent='PRESS E TO DISCOVER';
+      prompt.classList.add('visible');
+    } else if (nearSecret && unlockNoticeTimer<=0) {
+      prompt.textContent=secretStation.discovered?'CLASSIFIED FILE DISCOVERED':'CLASSIFIED SIGNAL DETECTED';
+      prompt.classList.add('visible');
+      showJarvis(secretStation.discovered?'Data successfully recovered.':'Secret signal detected.',2.4);
+    } else if (!near && unlockNoticeTimer<=0) {
+      prompt.textContent='';
+      prompt.classList.remove('visible');
+    }
 
     const target = Math.max(0,Math.min(WORLD-W,player.x-W*.38));
     camera += (target-camera)*Math.min(1,dt*4.5);
@@ -305,16 +818,141 @@
     }
   }
 
+  function drawDissipation(s,time) {
+    const x=s.x-camera;
+    if (x<-180 || x>W+180) return;
+    const cy=s.y-58;
+    const progress=1-(s.dissipation/.72);
+    ctx.save();
+    ctx.translate(x,cy);
+    ctx.globalCompositeOperation='lighter';
+    ctx.globalAlpha=Math.max(.15,1-progress);
+    ctx.fillStyle='#54ddf5';
+    for (let i=0;i<14;i++) {
+      const angle=i*Math.PI*2/14+time*.006;
+      const radius=18+progress*42;
+      ctx.fillRect(Math.round(Math.cos(angle)*radius)-3,Math.round(Math.sin(angle)*radius*.7)-3,6,6);
+    }
+    ctx.strokeStyle='#67f5c2';
+    ctx.lineWidth=3;
+    ctx.beginPath();
+    ctx.arc(0,0,18+progress*28,0,Math.PI*2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function drawVillainRobot(s,time) {
+    const x=s.x-camera;
+    if (x<-180 || x>W+180) return;
+    ctx.save();
+    ctx.translate(x,s.y-58);
+    ctx.fillStyle='#07101d';
+    ctx.fillRect(-42,-38,84,76);
+
+    const pulse=.75+.25*Math.sin(time*.006+s.x*.01);
+    ctx.globalAlpha=pulse;
+    if (s.id==='education') {
+      ctx.fillStyle='#8f1828';ctx.fillRect(-34,-30,68,58);
+      ctx.fillStyle='#e0af4f';ctx.fillRect(-34,-30,68,7);ctx.fillRect(-34,21,68,7);
+      ctx.fillStyle='#54ddf5';ctx.fillRect(-22,-14,44,18);
+      ctx.fillStyle='#f5d6a0';ctx.fillRect(-14,-9,8,8);ctx.fillRect(6,-9,8,8);
+    } else if (s.id==='skills') {
+      ctx.fillStyle='#5a2336';ctx.fillRect(-38,-28,76,56);
+      ctx.fillStyle='#bc3a57';ctx.fillRect(-38,-28,76,8);
+      ctx.fillStyle='#54ddf5';ctx.fillRect(-25,-12,50,24);
+      ctx.fillStyle='#f3d38d';ctx.fillRect(-18,-7,12,12);ctx.fillRect(6,-7,12,12);
+      ctx.fillStyle='#8e6680';ctx.fillRect(-45,-20,7,40);ctx.fillRect(38,-20,7,40);
+    } else if (s.id==='projects') {
+      ctx.fillStyle='#26364f';ctx.fillRect(-36,-34,72,68);
+      ctx.fillStyle='#d0aa4a';ctx.fillRect(-36,-34,72,8);ctx.fillRect(-36,18,72,8);
+      ctx.fillStyle='#54ddf5';ctx.fillRect(-24,-20,48,28);
+      ctx.fillStyle='#b9eaff';ctx.fillRect(-16,-15,32,5);ctx.fillRect(-16,-5,32,5);
+      ctx.fillStyle='#9b2942';ctx.fillRect(-42,-10,6,20);ctx.fillRect(36,-10,6,20);
+    } else {
+      ctx.fillStyle='#44304d';ctx.fillRect(-40,-26,80,52);
+      ctx.fillStyle='#9d4e67';ctx.fillRect(-40,-26,80,7);
+      ctx.fillStyle='#54ddf5';ctx.fillRect(-28,-13,56,20);
+      ctx.fillStyle='#e8c66a';ctx.fillRect(-20,-8,8,8);ctx.fillRect(12,-8,8,8);
+      ctx.fillStyle='#b53b56';ctx.fillRect(-48,-20,8,40);ctx.fillRect(40,-20,8,40);
+    }
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#050914';
+    ctx.fillRect(-30,28,18,14);ctx.fillRect(12,28,18,14);
+    ctx.fillStyle='#54ddf5';
+    ctx.fillRect(-26,31,10,4);ctx.fillRect(16,31,10,4);
+    ctx.restore();
+  }
+
+  function drawSecretStation(time) {
+    const x=secretStation.x-camera;
+    if(x<-180||x>W+180)return;
+    const pulse=.55+.25*Math.sin(time*.004);
+    ctx.save();
+    ctx.translate(x,secretStation.y);
+    ctx.fillStyle='#252d48';
+    ctx.fillRect(-58,-2,116,8);
+    ctx.fillStyle='#d4af37';
+    ctx.globalAlpha=.8;
+    ctx.fillRect(-58,-4,116,3);
+    ctx.fillStyle='#505a73';
+    ctx.globalAlpha=1;
+    ctx.fillRect(-58,6,116,12);
+    ctx.globalCompositeOperation='lighter';
+    ctx.strokeStyle='#d4af37';
+    ctx.fillStyle='#7a4bb3';
+    ctx.globalAlpha=pulse;
+    ctx.fillRect(-38,-92,76,72);
+    ctx.globalAlpha=.7;
+    ctx.strokeRect(-44,-98,88,84);
+    ctx.globalAlpha=.45;
+    ctx.beginPath();ctx.arc(0,-56,44+Math.sin(time*.005)*4,0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=1;
+    ctx.fillStyle='#d4af37';
+    ctx.fillRect(-30,-74,60,4);
+    ctx.fillStyle='#b9a0ff';
+    ctx.fillRect(-18,-64,36,30);
+    ctx.fillStyle='#d4af37';
+    ctx.beginPath();ctx.ellipse(0,-49,20,7,-.12,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#7a4bb3';
+    ctx.beginPath();ctx.ellipse(0,-49,11,16,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#d4af37';
+    ctx.font='700 7px Orbitron, sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText('CLASSIFIED 06',0,-112);
+    ctx.restore();
+  }
+
   function drawStation(s,time) {
     const x=s.x-camera;
     if (x<-180 || x>W+180) return;
-    const discovered=unlocked.has(s.id);
-    const near=Math.abs(s.x-player.x)<125;
+    if (!unlocked.has(s.id)) {
+      drawVillainRobot(s,time);
+      return;
+    }
+    if (s.dissipation>0) {
+      drawDissipation(s,time);
+      return;
+    }
+    const discoveredStation=discovered.has(s.id);
+    const near=Math.abs(s.x-player.x)<72 && Math.abs(s.y-player.y)<72;
     ctx.save();
-    ctx.translate(x,PLATFORM_Y);
+    ctx.translate(x,s.y);
 
-    if (near || discovered) {
-      ctx.fillStyle=discovered?'rgba(103,245,194,.12)':'rgba(84,221,245,.12)';
+    if (s.y < PLATFORM_Y) {
+      ctx.fillStyle='#252d48';
+      ctx.fillRect(-54,-2,108,8);
+      ctx.fillStyle='#505a73';
+      ctx.fillRect(-54,-6,108,5);
+      ctx.fillStyle='#56dcff';
+      ctx.globalAlpha=.55+.25*Math.sin(time*.003+s.x);
+      ctx.fillRect(-54,-7,108,2);
+      ctx.globalAlpha=1;
+      ctx.fillStyle='#343d57';
+      for (let px=-44;px<45;px+=22) ctx.fillRect(px,6,10,10);
+    }
+
+    if (near || discoveredStation) {
+      ctx.fillStyle=discoveredStation?'rgba(103,245,194,.12)':'rgba(84,221,245,.12)';
       ctx.fillRect(-48,-136,96,138);
     }
 
@@ -328,18 +966,18 @@
     const bob=Math.round(Math.sin(time*.003+s.x*.01)*2);
     ctx.fillStyle='#202743';
     ctx.fillRect(-44,-104+bob,88,76);
-    ctx.fillStyle=discovered?'#67f5c2':'#54ddf5';
+    ctx.fillStyle=discoveredStation?'#67f5c2':'#54ddf5';
     ctx.fillRect(-44,-104+bob,88,3);
     ctx.fillRect(-44,-31+bob,88,3);
     ctx.fillRect(-44,-104+bob,3,76);
     ctx.fillRect(41,-104+bob,3,76);
 
-    ctx.fillStyle=discovered?'#15362f':'#0c1d32';
+    ctx.fillStyle=discoveredStation?'#15362f':'#0c1d32';
     ctx.fillRect(-38,-98+bob,76,60);
-    ctx.strokeStyle=discovered?'#67f5c2':'#9bdff0';
+    ctx.strokeStyle=discoveredStation?'#67f5c2':'#9bdff0';
     ctx.lineWidth=2;
 
-    ctx.fillStyle=discovered?'#67f5c2':'#54ddf5';
+    ctx.fillStyle=discoveredStation?'#67f5c2':'#54ddf5';
     ctx.font='700 10px Orbitron, sans-serif';
     ctx.textAlign='center';
     if (s.id==='education') {
@@ -356,12 +994,12 @@
       ctx.fillStyle='#0c1d32';ctx.fillRect(-7,-79+bob,14,4);ctx.fillRect(-7,-71+bob,14,4);
     }
 
-    ctx.fillStyle=discovered?'#67f5c2':'#ccefff';
+    ctx.fillStyle=discoveredStation?'#67f5c2':'#ccefff';
     ctx.font='700 8px Orbitron, sans-serif';
     const label=s.id==='interests'?'INTERESTS & EXPERIENCE':s.title.toUpperCase();
     ctx.fillText(label,0,-18+bob);
 
-    if (discovered) {
+    if (discoveredStation) {
       ctx.fillStyle='#67f5c2';
       ctx.fillRect(29,-110+bob,16,16);
       ctx.fillStyle='#092016';
@@ -390,11 +1028,14 @@
     ctx.translate(x,y);
     ctx.rotate(player.tilt);
     ctx.scale(player.facing,1);
+    const shutdownAlpha=suitShutdown>0?Math.max(.05,suitShutdown/1.8):1;
+    const armorLightAlpha=Math.max(.08,suitEnergy/100)*shutdownAlpha;
 
     ctx.save();
     ctx.globalCompositeOperation='lighter';
     for (const bx of [-15,15]) {
-      const flame=10+Math.sin(time*.024+bx)*3+Math.min(12,speed*.06);
+      const baseFlame=player.passiveDescent?5:(boostActive?28:10);
+      const flame=baseFlame+Math.sin(time*.024+bx)*3+Math.min(16,speed*.08);
       const g=ctx.createRadialGradient(bx,-7,1,bx,-7+flame,flame);
       g.addColorStop(0,'#fff');
       g.addColorStop(.18,'#d9fbff');
@@ -409,9 +1050,111 @@
     }
     ctx.restore();
 
+    ctx.globalAlpha=armorLightAlpha;
     if (armor.complete && armor.naturalWidth) {
       ctx.drawImage(armor,-32,-112,64,112);
     }
+    ctx.globalAlpha=1;
+    if(rechargeEffect>0) {
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      ctx.strokeStyle='#54ddf5';
+      ctx.lineWidth=3;
+      ctx.globalAlpha=rechargeEffect;
+      ctx.beginPath();
+      ctx.arc(0,-58,30+rechargeEffect*24,0,Math.PI*2);
+      ctx.stroke();
+      ctx.restore();
+    }
+    if(boostActive) {
+      ctx.save();
+      ctx.globalAlpha=.35;
+      ctx.strokeStyle='#54ddf5';
+      ctx.lineWidth=2;
+      for(let i=-2;i<=2;i++) {
+        ctx.beginPath();
+        ctx.moveTo(-player.facing*(34+i*7),-80+i*14);
+        ctx.lineTo(-player.facing*(82+i*12),-80+i*14);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  function drawCompanion(time) {
+    const x=companion.x-camera;
+    const y=companion.y;
+    const idle=Math.round(Math.sin(companion.phase)*1);
+    const moving=Math.abs(companion.vx)+Math.abs(companion.vy)>18;
+    const legSwing=moving&&!companion.flying?Math.round(Math.sin(companion.phase)*3):0;
+
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(companion.facing,1);
+
+    if (companion.flying) {
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      for (const pawX of [-11,11]) {
+        const flame=(boostActive?12:7)+Math.sin(time*.028+pawX)*3;
+        const glow=ctx.createRadialGradient(pawX,-2,1,pawX,-2+flame,flame);
+        glow.addColorStop(0,'#efffff');
+        glow.addColorStop(.35,'#54ddf5');
+        glow.addColorStop(1,'rgba(84,221,245,0)');
+        ctx.fillStyle=glow;
+        ctx.fillRect(pawX-5,-2,10,flame+4);
+      }
+      ctx.restore();
+    }
+
+    ctx.fillStyle='#101827';
+    ctx.fillRect(-25,-30+idle,50,26);
+    ctx.fillStyle='#9b2638';
+    ctx.fillRect(-22,-28+idle,44,22);
+    ctx.fillStyle='#d4af37';
+    ctx.fillRect(-22,-28+idle,44,5);
+    ctx.fillRect(-22,-10+idle,44,4);
+    ctx.fillStyle='#54ddf5';
+    ctx.fillRect(-17,-20+idle,5,5);
+    ctx.fillRect(12,-20+idle,5,5);
+    ctx.fillStyle='#b73b4c';
+    ctx.fillRect(-18,-24+idle,36,3);
+
+    ctx.fillStyle='#7d1f31';
+    ctx.fillRect(-19,-8+idle,9,10+legSwing);
+    ctx.fillRect(10,-8+idle,9,10-legSwing);
+    ctx.fillStyle='#d4af37';
+    ctx.fillRect(-20,2+idle+legSwing,11,4);
+    ctx.fillRect(9,2+idle-legSwing,11,4);
+
+    ctx.fillStyle='#caa374';
+    ctx.fillRect(-15,-43+idle,30,18);
+    ctx.fillStyle='#b99568';
+    ctx.fillRect(-20,-38+idle,40,16);
+    ctx.fillStyle='#d8b27d';
+    ctx.fillRect(-18,-46+idle,36,10);
+    ctx.fillRect(-24,-40+idle,12,12);
+    ctx.fillRect(12,-40+idle,12,12);
+    ctx.fillRect(-14,-50+idle,28,8);
+
+    ctx.fillStyle='#b99568';
+    ctx.fillRect(-10,-38+idle,20,13);
+    ctx.fillStyle='#ead4ae';
+    ctx.fillRect(-7,-34+idle,14,7);
+    ctx.fillStyle='#1b1b24';
+    ctx.fillRect(-11,-39+idle,4,4);
+    ctx.fillRect(7,-39+idle,4,4);
+    ctx.fillRect(-2,-29+idle,4,3);
+    ctx.fillStyle='#54ddf5';
+    ctx.fillRect(15,-27+idle,4,4);
+
+    ctx.fillStyle='#d4af37';
+    ctx.fillRect(-22,-30+idle,5,6);
+    ctx.fillRect(17,-30+idle,5,6);
+    ctx.fillStyle='#caa374';
+    const tailLift=petting>0?Math.round(Math.sin(time*.018)*8):-2;
+    ctx.fillRect(companion.facing>0?20: -28,-18+idle+tailLift,10,6);
     ctx.restore();
   }
 
@@ -421,13 +1164,41 @@
       const x=p.x-camera;
       const g=ctx.createRadialGradient(x,p.y,0,x,p.y,p.size*2.5);
       g.addColorStop(0,'#fff');
-      g.addColorStop(.35,'#54ddf5');
-      g.addColorStop(1,'rgba(84,221,245,0)');
+      g.addColorStop(.35,p.color || '#54ddf5');
+      g.addColorStop(1,p.color ? 'rgba(212,175,55,0)' : 'rgba(84,221,245,0)');
       ctx.globalAlpha=Math.max(0,p.life);
-      ctx.fillStyle=g;
+      if(p.color==='#ff8fb5') {
+        ctx.fillStyle='#ff8fb5';
+        ctx.fillRect(x-4,p.y-3,4,4);ctx.fillRect(x,p.y-3,4,4);ctx.fillRect(x-2,p.y+1,4,4);
+      } else {
+        ctx.fillStyle=g;
+        ctx.beginPath();
+        ctx.arc(x,p.y,p.size*2.5,0,Math.PI*2);
+        ctx.fill();
+      }
+    });
+    ctx.restore();
+  }
+
+  function drawProjectiles() {
+    ctx.save();
+    ctx.globalCompositeOperation='lighter';
+    projectiles.forEach(projectile => {
+      const x=projectile.x-camera;
+      const direction=Math.sign(projectile.vx)||1;
+      const glow=ctx.createRadialGradient(x,projectile.y,1,x,projectile.y,18);
+      glow.addColorStop(0,'#efffff');
+      glow.addColorStop(.22,'#67f5c2');
+      glow.addColorStop(.48,'#54ddf5');
+      glow.addColorStop(1,'rgba(84,221,245,0)');
+      ctx.fillStyle=glow;
       ctx.beginPath();
-      ctx.arc(x,p.y,p.size*2.5,0,Math.PI*2);
+      ctx.arc(x,projectile.y,18,0,Math.PI*2);
       ctx.fill();
+      ctx.fillStyle='#dffaff';
+      ctx.fillRect(direction>0?x-12:x-8,projectile.y-3,20,6);
+      ctx.fillStyle='#54ddf5';
+      ctx.fillRect(direction>0?x-22:x+2,projectile.y-2,10,4);
     });
     ctx.restore();
   }
@@ -436,8 +1207,26 @@
     drawSky(time);
     drawPlatform(time);
     stations.forEach(s => drawStation(s,time));
+    drawSecretStation(time);
     drawParticles();
+    drawProjectiles();
+    drawCompanion(time);
     drawCharacter(time);
+    if (completionPhase==='mechanical') {
+      ctx.fillStyle='rgba(2,5,12,.28)';
+      ctx.fillRect(0,0,W,H);
+    }
+    if (completionPhase==='completion' || completionPhase==='results') {
+      const pulse=completionPhase==='completion' ? (Math.sin(performance.now*.012)+1)/2 : .12;
+      ctx.save();
+      ctx.globalCompositeOperation='lighter';
+      ctx.globalAlpha=.12+pulse*.16;
+      ctx.fillStyle='#54ddf5';
+      ctx.beginPath();
+      ctx.arc(player.x-camera,player.y-72,64+pulse*50,0,Math.PI*2);
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
   function loop(time) {

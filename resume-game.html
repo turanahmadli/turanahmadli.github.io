@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Play My CV — an interactive Resume Quest experience.">
+  <meta name="description" content="Explore Turan Ahmadli's education, skills, projects, and interests in the Resume Quest mini-game.">
   <title>Resume Quest | Turan Ahmadli</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/resume-game.css">
@@ -25,18 +25,55 @@
   <main id="main-content">
     <section class="game-heading">
       <div><p class="eyebrow">INTERACTIVE MODULE / 001</p><h1>Resume Quest</h1></div>
-      <div class="game-heading-actions"><button class="button secondary" id="restart-quest" type="button">Restart</button><button class="button secondary" id="fullscreen-game" type="button" aria-label="Enter fullscreen">Fullscreen</button><a class="button secondary" href="about.html">View Resume Without Playing</a></div>
+      <div class="game-heading-actions">
+        <div class="game-heading-buttons"><button class="button secondary" id="restart-quest" type="button">Restart</button><button class="button secondary" id="fullscreen-game" type="button" aria-label="Enter fullscreen">Fullscreen</button><a class="button secondary" href="about.html">View Resume Without Playing</a></div>
+        <p class="fullscreen-note">Note: To read the station information, please exit fullscreen mode.</p>
+      </div>
     </section>
+
+    <div class="mission-complete" id="mission-complete" aria-hidden="true">
+      <div class="completion-hud" aria-live="polite">
+        <div class="completion-rings" aria-hidden="true"><i></i><i></i><i></i><span></span></div>
+        <div class="completion-status" id="completion-status">MECHANICAL SYSTEMS LOCKING</div>
+        <div class="completion-progress" aria-label="Mission exploration progress"><span id="completion-progress-bar"></span><strong id="completion-progress-text">100%</strong></div>
+        <p class="completion-unlocked" id="completion-unlocked">ALL DATA MODULES UNLOCKED</p>
+        <h2 id="completion-title">MISSION COMPLETE</h2>
+        <p class="completion-subtitle" id="completion-subtitle">CONGRATULATIONS!</p>
+        <p class="completion-operational" id="completion-operational">ALL SYSTEMS OPERATIONAL</p>
+        <div class="completion-achievements" id="completion-achievements"></div>
+        <div class="completion-actions">
+          <button class="button primary" id="restart-game" type="button">Replay Mission</button>
+          <a class="button secondary" href="index.html">Return to Portfolio</a>
+        </div>
+      </div>
+    </div>
 
     <section class="quest-shell hud-panel" aria-label="Resume Quest game">
       <div class="quest-hud">
         <div><span>EXPLORATION</span><strong id="quest-progress-text">0%</strong></div>
         <div class="quest-progress"><span id="quest-progress-bar"></span></div>
+        <div class="suit-energy" aria-label="Suit energy">
+          <span>SUIT ENERGY</span>
+          <strong id="suit-energy-text">100%</strong>
+          <div class="suit-energy-track"><span id="suit-energy-bar"></span></div>
+          <small id="energy-warning" aria-live="polite"></small>
+        </div>
         <div class="badge-rack" id="badge-rack" aria-label="Achievement badges"><span class="station-counter" id="station-counter">0 / 4</span></div>
       </div>
 
       <div class="canvas-wrap" id="canvas-wrap">
         <canvas id="resume-canvas" width="960" height="540" aria-label="Side-scrolling futuristic Resume Quest environment"></canvas>
+        <div class="jarvis-hud" id="jarvis-hud" aria-live="polite">
+          <span class="jarvis-mark">J</span>
+          <div><small>JARVIS</small><strong id="jarvis-message">All systems operational.</strong></div>
+        </div>
+        <div class="boost-indicator" id="boost-indicator">BOOST 2.3x</div>
+        <div class="suit-activation" id="suit-activation" aria-hidden="true">
+          <div class="reactor-core"></div>
+          <div class="helmet-lights"><i></i><i></i></div>
+          <div class="suit-system-checks" id="suit-system-checks">INITIALIZING SUIT</div>
+          <button class="button secondary suit-skip" id="skip-activation" type="button">Skip</button>
+        </div>
         <div class="mini-map" aria-label="Mission mini-map">
           <span class="mini-map-label">SECTOR MAP</span>
           <div class="mini-map-track"><span class="mini-map-player" id="mini-map-player"></span><i data-map="education"></i><i data-map="skills"></i><i data-map="projects"></i><i data-map="interests"></i></div>
@@ -47,11 +84,10 @@
           <p>RESUME QUEST</p>
           <button class="button primary" id="launch-game" type="button">Launch Mission</button>
         </div>
-        <div class="mission-complete" id="mission-complete" aria-hidden="true">
-          <p class="eyebrow">MISSION COMPLETE</p>
-          <h2>RESUME FULLY EXPLORED</h2>
-          <button class="button primary" id="restart-game" type="button">Restart Mission</button>
-          <a class="button secondary" href="index.html">Return to Portfolio</a>
+        <div class="suit-failure" id="suit-failure" aria-hidden="true">
+          <p>SUIT POWER DEPLETED</p>
+          <h2>MISSION FAILED</h2>
+          <button class="button primary" id="restart-failure" type="button">RESTART MISSION</button>
         </div>
       </div>
 
@@ -62,12 +98,20 @@
           <button type="button" data-key="s" aria-label="Fly down">▼</button>
           <button type="button" data-key="d" aria-label="Fly right">▶</button>
         </div>
-        <button class="touch-interact" type="button" data-key="e" aria-label="Interact with station">E</button>
+        <div class="touch-actions">
+          <button class="touch-blast" type="button" data-key="f" aria-label="Fire energy blast">F</button>
+          <button class="touch-pet" type="button" data-key="p" aria-label="Pet companion">P</button>
+          <button class="touch-boost" type="button" data-key="shift" aria-label="Hold flight boost">BOOST</button>
+          <button class="touch-interact" type="button" data-key="e" aria-label="Interact with station">E</button>
+        </div>
       </div>
 
       <div class="game-instructions">
-        <p><strong>FLIGHT:</strong> W / A / S / D or arrow keys</p>
-        <p><strong>INTERACT:</strong> E</p>
+        <p><strong>MOVEMENT / FLIGHT:</strong> W / A / S / D or Arrow Keys</p>
+        <p><strong>STATION INTERACTION:</strong> E</p>
+        <p><strong>ENERGY BLAST:</strong> F</p>
+        <p><strong>PET COMPANION:</strong> P</p>
+        <p><strong>FLIGHT BOOST:</strong> Shift</p>
         <p><strong>CLOSE PANEL:</strong> Escape</p>
       </div>
     </section>
