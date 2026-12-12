@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 112" shape-rendering="crispEdges" role="img" aria-label="Simple pixel-art red and yellow superhero">
+  <rect x="24" y="4" width="24" height="4" fill="#f7ca38"/>
+  <rect x="20" y="8" width="32" height="20" fill="#d6a51a"/>
+  <rect x="16" y="12" width="40" height="12" fill="#a51e20"/>
+  <rect x="20" y="24" width="32" height="12" fill="#861519"/>
+  <rect x="20" y="28" width="32" height="8" fill="#171d29"/>
+  <rect x="24" y="30" width="8" height="4" fill="#8ef3ff"/>
+  <rect x="40" y="30" width="8" height="4" fill="#8ef3ff"/>
+  <rect x="28" y="36" width="16" height="8" fill="#d6a51a"/>
+  <rect x="16" y="40" width="40" height="8" fill="#d6a51a"/>
+  <rect x="12" y="44" width="48" height="28" fill="#b42820"/>
+  <rect x="20" y="44" width="32" height="28" fill="#cf3a2c"/>
+  <rect x="24" y="48" width="24" height="20" fill="#88191b"/>
+  <rect x="28" y="52" width="16" height="12" fill="#54ddf5"/>
+  <rect x="32" y="56" width="8" height="8" fill="#efffff"/>
+  <rect x="16" y="48" width="8" height="20" fill="#d6a51a"/>
+  <rect x="48" y="48" width="8" height="20" fill="#d6a51a"/>
+  <rect x="4" y="44" width="12" height="24" fill="#b42820"/>
+  <rect x="52" y="44" width="12" height="24" fill="#b42820"/>
+  <rect x="0" y="64" width="16" height="12" fill="#9f1f1d"/>
+  <rect x="56" y="64" width="8" height="12" fill="#9f1f1d"/>
+  <rect x="20" y="72" width="32" height="8" fill="#d6a51a"/>
+  <rect x="16" y="80" width="20" height="24" fill="#b42820"/>
+  <rect x="36" y="80" width="20" height="24" fill="#b42820"/>
+  <rect x="16" y="88" width="20" height="8" fill="#d6a51a"/>
+  <rect x="36" y="88" width="20" height="8" fill="#d6a51a"/>
+  <rect x="12" y="100" width="24" height="12" fill="#d6a51a"/>
+  <rect x="40" y="100" width="24" height="12" fill="#d6a51a"/>
+  <rect x="8" y="108" width="28" height="4" fill="#222c38"/>
+  <rect x="36" y="108" width="28" height="4" fill="#222c38"/>
+</svg>

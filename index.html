@@ -3,32 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Turan Ahmadli, Engineering Student at ADA University.">
+  <meta name="description" content="Portfolio of Turan Ahmadli, Bachelor of Science in Electrical and Electronics Engineering student at ADA University.">
   <title>Home | Turan Ahmadli</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/intro.css">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
   <script src="js/main.js" defer></script>
   <script src="js/audio.js" defer></script>
   <script src="js/intro.js" defer></script>
 </head>
 <body>
   <div class="jarvis-intro" id="jarvis-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-describedby="intro-status">
-    <div class="intro-particles" aria-hidden="true"></div>
-    <div class="intro-frame" aria-hidden="true"></div>
+    <canvas class="intro-particle-canvas" id="intro-particle-canvas" aria-hidden="true"></canvas>
+    <div class="intro-blackout" aria-hidden="true"></div>
+    <div class="intro-frame" aria-hidden="true">
+      <span class="frame-corner frame-corner-tl"></span><span class="frame-corner frame-corner-tr"></span>
+      <span class="frame-corner frame-corner-bl"></span><span class="frame-corner frame-corner-br"></span>
+      <span class="frame-notch frame-notch-left"></span><span class="frame-notch frame-notch-right"></span>
+    </div>
+
     <div class="intro-shell">
-      <p class="intro-brand">J.A.R.V.I.S. // SECURITY NODE</p>
-      <div class="intro-rings" aria-hidden="true"><span class="intro-ring-tick"></span></div>
-      <div class="intro-core">
-        <div class="intro-lock" aria-hidden="true"><span class="lock-symbol"></span><span class="scan-fingerprint"></span></div>
-        <h1 class="intro-title" id="intro-title">J.A.R.V.I.S. INITIALIZING...</h1>
-        <p class="intro-status" id="intro-status" aria-live="polite">CORE DIAGNOSTICS ACTIVE</p>
-        <div class="intro-diagnostics" id="intro-diagnostics" aria-live="polite"></div>
-        <div class="intro-progress" aria-label="Authorization progress"><span id="intro-progress-bar"></span></div>
-        <div class="intro-actions">
-          <button class="button initiate-access" id="initiate-access" type="button" hidden>INITIATE ACCESS</button>
-        </div>
+      <div class="intro-topline" aria-hidden="true">
+        <span>STARK INDUSTRIES // NEXUS OS</span>
+        <span>SECURITY NODE 07</span>
       </div>
-      <button class="skip-intro" id="skip-intro" type="button">Skip Intro</button>
+
+      <div class="intro-layout">
+      <aside class="intro-side-panel intro-side-left" aria-hidden="true">
+        <div class="side-heading">SYSTEM TELEMETRY</div>
+        <div class="telemetry-row"><span>CORE</span><b>98.4</b></div>
+        <div class="telemetry-row"><span>NETWORK</span><b>ONLINE</b></div>
+        <div class="telemetry-row"><span>LATENCY</span><b>12MS</b></div>
+        <div class="micro-graph"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </aside>
+
+      <aside class="intro-side-panel intro-side-right" aria-hidden="true">
+        <div class="side-heading">CLEARANCE MATRIX</div>
+        <div class="matrix-code">0x7A&nbsp;&nbsp;F4&nbsp;&nbsp;02</div>
+        <div class="matrix-code">JRV&nbsp;&nbsp;NODE&nbsp;&nbsp;07</div>
+        <div class="matrix-code">AUTH&nbsp;&nbsp;STANDBY</div>
+        <div class="signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </aside>
+
+      <div class="intro-center-column">
+      <div class="reactor-container">
+        <svg class="reactor-hud" viewBox="0 0 600 600" aria-hidden="true">
+          <defs>
+            <radialGradient id="reactorCore" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#efffff"/><stop offset="0.12" stop-color="#85efff"/><stop offset="0.38" stop-color="#54ddf5"/><stop offset="0.72" stop-color="#16728a"/><stop offset="1" stop-color="#07151d"/>
+            </radialGradient>
+            <linearGradient id="goldArc" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#80601c"/><stop offset=".5" stop-color="#f1d36a"/><stop offset="1" stop-color="#80601c"/></linearGradient>
+            <filter id="reactorGlow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          </defs>
+
+          <g class="hud-ring ring-outer">
+            <circle cx="300" cy="300" r="278" fill="none" stroke="#54ddf5" stroke-width="1" opacity=".28" stroke-dasharray="44 18 8 28"/>
+            <circle cx="300" cy="300" r="268" fill="none" stroke="#d4af37" stroke-width="3" opacity=".5" stroke-dasharray="150 54 12 78"/>
+            <circle cx="300" cy="300" r="248" fill="none" stroke="#54ddf5" stroke-width="1" opacity=".15"/>
+          </g>
+          <g class="hud-ring ring-middle">
+            <circle cx="300" cy="300" r="224" fill="none" stroke="#54ddf5" stroke-width="8" opacity=".42" stroke-dasharray="42 12 78 18 16 36"/>
+            <circle cx="300" cy="300" r="206" fill="none" stroke="#d4af37" stroke-width="1.5" opacity=".38" stroke-dasharray="90 18 18 58"/>
+          </g>
+          <g class="hud-ring ring-inner">
+            <circle cx="300" cy="300" r="184" fill="none" stroke="#54ddf5" stroke-width="2" opacity=".38" stroke-dasharray="18 10 42 14"/>
+            <circle cx="300" cy="300" r="172" fill="none" stroke="#54ddf5" stroke-width="1" opacity=".18"/>
+          </g>
+
+          <g class="radial-ticks">
+            <path d="M300 18v42M300 540v42M18 300h42M540 300h42" stroke="#d4af37" stroke-width="4" opacity=".75"/>
+            <path d="M100 100l30 30M470 470l30 30M500 100l-30 30M130 470l-30 30" stroke="#54ddf5" stroke-width="3" opacity=".5"/>
+          </g>
+
+          <g class="reactor-mechanics" filter="url(#reactorGlow)">
+            <circle cx="300" cy="300" r="145" fill="#08151d" stroke="#54ddf5" stroke-width="2" opacity=".92"/>
+            <circle cx="300" cy="300" r="126" fill="none" stroke="url(#goldArc)" stroke-width="12" opacity=".75" stroke-dasharray="190 95 42 42"/>
+            <circle cx="300" cy="300" r="112" fill="none" stroke="#54ddf5" stroke-width="3" opacity=".55" stroke-dasharray="24 11"/>
+            <circle cx="300" cy="300" r="86" fill="#071116" stroke="#54ddf5" stroke-width="2"/>
+            <circle cx="300" cy="300" r="68" fill="url(#reactorCore)" opacity=".82"/>
+            <circle cx="300" cy="300" r="34" fill="#efffff" opacity=".95"/>
+            <circle cx="300" cy="300" r="18" fill="#54ddf5" filter="url(#reactorGlow)"/>
+          </g>
+
+          <g class="arc-marks" fill="#54ddf5" opacity=".7">
+            <rect x="292" y="125" width="16" height="3"/><rect x="292" y="472" width="16" height="3"/><rect x="125" y="292" width="3" height="16"/><rect x="472" y="292" width="3" height="16"/>
+          </g>
+        </svg>
+
+        <div class="reactor-scan" aria-hidden="true"></div>
+        <div class="reactor-verification" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><path d="M35 62l17 17 34-40"/></svg>
+        </div>
+
+      </div>
+
+      <div class="intro-content">
+          <p class="intro-kicker">MARK VII // COGNITIVE SECURITY INTERFACE</p>
+          <h1 class="intro-title" id="intro-title">J.A.R.V.I.S.</h1>
+          <p class="intro-status" id="intro-status" aria-live="polite">INITIALIZING CORE PROTOCOL</p>
+
+          <div class="intro-diagnostics" id="intro-diagnostics" aria-live="polite"></div>
+
+          <div class="segmented-progress" aria-label="Authorization progress">
+            <div class="progress-track" id="intro-segment-track"></div>
+            <span class="progress-value" id="intro-progress-value">000%</span>
+          </div>
+          <div class="intro-progress" aria-hidden="true"><span id="intro-progress-bar"></span></div>
+
+          <div class="intro-actions">
+            <button class="initiate-access" id="initiate-access" type="button" hidden>
+              <span class="button-scan" aria-hidden="true"></span>
+              <span class="button-label">INITIATE ACCESS</span>
+              <span class="button-index">AUTH / 01</span>
+            </button>
+            <button class="start-access" id="start-access" type="button" hidden>
+              <span class="start-frame" aria-hidden="true"></span>
+              <span class="button-scan" aria-hidden="true"></span>
+              <span class="button-label">START</span>
+              <span class="button-index">ENTER / 02</span>
+            </button>
+          </div>
+      </div>
+      </div>
+      </div>
+
+      <button class="skip-intro" id="skip-intro" type="button"><span aria-hidden="true">×</span> SKIP INTRO</button>
+      <div class="intro-coordinate" aria-hidden="true">40.4093° N &nbsp; 49.8671° E</div>
     </div>
   </div>
 
@@ -57,7 +157,7 @@
         <div class="system-status"><span></span> PERSONAL PORTFOLIO / ENGINEERING</div>
         <p class="eyebrow">SYSTEM ONLINE</p>
         <h1 id="hero-title">WELCOME TO MY PORTFOLIO</h1>
-        <p><strong>Turan Ahmadli</strong> · Engineering Student at <strong>ADA University</strong></p>
+        <p><strong>Turan Ahmadli</strong> · BSEEE student at <strong>ADA University</strong></p>
         <p class="hero-introduction">Exploring engineering, space technologies, satellite systems, the automotive industry, and technological innovation.</p>
         <div class="button-row">
           <a class="button primary" href="projects.html">Explore Projects</a>
@@ -70,7 +170,7 @@
         <div class="orbit orbit-two"></div>
         <div class="orbit orbit-three"></div>
         <div class="profile-image">
-          <img src="images/profile.jpg.png" alt="Turan Ahmadli profile portrait">
+          <img src="images/profile.png" alt="Turan Ahmadli profile portrait">
         </div>
         <div class="profile-caption" aria-hidden="true"><span>TA</span> ADA / ENGINEERING</div>
       </div>
@@ -87,11 +187,18 @@
         <article class="project-card featured"><span class="project-index">03 / MISSION</span><h3>Robotics &amp; Autonomous Navigation</h3><p>Sensor-based robot navigation and engineering problem-solving.</p><a href="projects.html">View mission →</a></article>
       </div>
     </section>
+    <section class="section ai-disclosure" id="ai-assistance" aria-labelledby="ai-heading">
+      <div class="section-heading"><p class="eyebrow">TRANSPARENCY RECORD</p><h2 id="ai-heading">AI Assistance</h2></div>
+      <article class="hud-panel ai-disclosure-card">
+        <p>AI-assisted tools supported website planning, HTML, CSS, and JavaScript development, interface design, debugging, Resume Quest development, and browser testing. AI suggestions were not presented as my independent academic work.</p>
+        <p>My own decisions and contributions include the portfolio content, verified project information, engineering interests, academic records, project participation percentages, and final review of the website. AI-assisted code and content were reviewed, edited, tested, and integrated into this project before submission.</p>
+      </article>
+    </section>
   </main>
 
   <footer class="site-footer">
     <p>© <span id="year"></span> Turan Ahmadli</p>
-    <a href="https://github.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub repository"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5A10.5 10.5 0 0 0 8.68 21c.53.1.72-.23.72-.51v-1.98c-2.94.64-3.56-1.25-3.56-1.25-.48-1.22-1.17-1.55-1.17-1.55-.96-.66.07-.65.07-.65 1.06.08 1.62 1.09 1.62 1.09.94 1.62 2.47 1.15 3.07.88.1-.69.37-1.15.67-1.42-2.35-.27-4.82-1.18-4.82-5.23 0-1.15.41-2.1 1.09-2.84-.11-.27-.47-1.35.1-2.81 0 0 .89-.29 2.91 1.08A10.1 10.1 0 0 1 12 5.52c.9 0 1.79.12 2.63.36 2.02-1.37 2.91-1.08 2.91-1.08.57 1.46.21 2.54.1 2.81.68.74 1.09 1.69 1.09 2.84 0 4.06-2.48 4.96-4.84 5.22.38.33.72.98.72 1.98v2.84c0 .28.19.62.73.51A10.5 10.5 0 0 0 12 1.5Z"/></svg><span>GitHub Repository</span><span aria-hidden="true">↗</span></a>
+    <div class="footer-links"><span class="repository-status"><svg class="github-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5A10.5 10.5 0 0 0 8.68 21c.53.1.72-.23.72-.51v-1.98c-2.94.64-3.56-1.25-3.56-1.25-.48-1.22-1.17-1.55-1.17-1.55-.96-.66.07-.65.07-.65 1.06.08 1.62 1.09 1.62 1.09.94 1.62 2.47 1.15 3.07.88.1-.69.37-1.15.67-1.42-2.35-.27-4.82-1.18-4.82-5.23 0-1.15.41-2.1 1.09-2.84-.11-.27-.47-1.35.1-2.81 0 0 .89-.29 2.91 1.08A10.1 10.1 0 0 1 12 5.52c.9 0 1.79.12 2.63.36 2.02-1.37 2.91-1.08 2.91-1.08.57 1.46.21 2.54.1 2.81.68.74 1.09 1.69 1.09 2.84 0 4.06-2.48 4.96-4.84 5.22.38.33.72.98.72 1.98v2.84c0 .28.19.62.73.51A10.5 10.5 0 0 0 12 1.5Z"/></svg><span>Repository link pending</span></span><a href="#ai-assistance">AI Disclosure</a></div>
   </footer>
 </body>
 </html>

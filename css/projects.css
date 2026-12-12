@@ -42,5 +42,7 @@
 .project-link { min-height:42px;margin-top:10px;font-size:.58rem; }
 .details-content { padding-top:8px;color:var(--muted); }
 .details-content p { border:0!important;padding:4px 0!important; }
+.project-reflection { margin-top: 14px; padding: 16px; border: 1px solid rgba(84,221,245,.12); background: rgba(84,221,245,.025); }
+.project-reflection h3 { margin-bottom: 8px; color: var(--cyan-soft); }
 @media (max-width: 900px) { .mission-card-large { grid-template-columns: 38% 62%; } .mission-content { padding: 30px 28px; } }
 @media (max-width: 680px) { .mission-archive-hero { align-items: flex-start; } .archive-count { display: none; } .mission-card-large { grid-template-columns: 1fr; } .mission-image-wrap { min-height: 220px; border-right: 0; border-bottom: 1px solid var(--line); } .mission-content { padding: 28px 22px; } .mission-meta { grid-template-columns: 1fr; } .mission-label { left: 20px; top: 20px; } .image-placeholder-tag { right: 20px; bottom: 20px; } }

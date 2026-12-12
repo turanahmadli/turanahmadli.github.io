@@ -122,6 +122,10 @@ h3 { font-size: 1.15rem; }
 
 .site-footer { max-width: 1180px; min-height: 82px; margin: auto; padding: 24px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--gold-line); color: var(--muted); font-size: .82rem; }
 .site-footer a { display:inline-flex; align-items:center; gap:8px; color: var(--cyan-soft); text-decoration: none; }
+.footer-links { display:flex; align-items:center; justify-content:flex-end; gap:14px; }
+.repository-status { display:inline-flex; align-items:center; gap:8px; color:var(--muted); }
+.ai-disclosure-card { padding:28px 32px; }
+.ai-disclosure-card p { color:var(--muted); line-height:1.75; }
 
 /* Stage 3: Home page cinematic interface */
 .system-init {
@@ -228,6 +232,7 @@ h3 { font-size: 1.15rem; }
   .section { padding-top: 48px; }
   .project-card { min-height: 200px; }
   .site-footer { flex-direction: column; gap: 12px; text-align: center; }
+  .footer-links { flex-direction:column;align-items:center;gap:8px }
   .about-hero { align-items: flex-start; }
   .page-status { display: none; }
   .about-profile { grid-template-columns: 1fr; justify-items: center; text-align: center; }
