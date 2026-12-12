@@ -105,7 +105,7 @@ Before publishing, verify that all photographs and recordings have appropriate p
 
 ## Known Limitations
 
-- A public GitHub repository URL is pending because no valid Git remote is configured.
+- GitHub Repository: https://github.com/turanahmadli/turanahmadli.github.io
 - Contact information is intentionally omitted until explicitly approved.
 - Personal project reflections are evidence-based drafts and should be confirmed before formal academic submission.
 - The existing Robotics record confirms the simple path; it does not provide evidence that an additional Complex Path was completed.
